@@ -201,7 +201,7 @@
     background: var(--bg);
     direction: rtl;
   }
-  .svc-v4 .services { position: relative; width: 100%; max-width: 1080px; margin-inline: auto; isolation: isolate; }
+  .svc-v4 .services { position: relative; width: 100%; max-width: 1240px; margin-inline: auto; isolation: isolate; }
   .svc-v4 .services::before {
     content: ""; position: absolute; inset: -80px -40px auto; height: 360px;
     background: radial-gradient(closest-side, rgba(167,139,250,.14), transparent 70%);
@@ -214,10 +214,10 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .svc-v4 .services__lead { color: var(--muted); line-height: 1.9; font-size: 1.2rem; font-weight: 600; }
-  .svc-v4 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; }
+  .svc-v4 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; }
   .svc-v4 .card {
-    position: relative; display: flex; align-items: center; gap: 14px; min-height: 92px;
-    padding: 16px 18px; border-radius: 18px; text-decoration: none; color: var(--text);
+    position: relative; display: flex; align-items: center; gap: 12px; min-height: 92px;
+    padding: 15px 14px; border-radius: 18px; text-decoration: none; color: var(--text);
     background:
       linear-gradient(var(--card), var(--card)) padding-box,
       linear-gradient(135deg, rgba(167,139,250,.55), rgba(139,92,246,.08) 55%, rgba(217,70,239,.35)) border-box;
@@ -240,7 +240,7 @@
   .svc-v4 .card:hover .card__icon { background: linear-gradient(135deg, var(--violet), var(--fuchsia)); color: #fff; box-shadow: 0 0 22px rgba(217,70,239,.55); }
   .svc-v4 .card__icon svg { width: 22px; height: 22px; }
   .svc-v4 .card__body { display: grid; gap: 4px; min-width: 0; flex: 1; }
-  .svc-v4 .card__title { font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
+  .svc-v4 .card__title { font-size: 1.06rem; font-weight: 700; line-height: 1.45; }
   .svc-v4 .card__hint {
     font-size: .95rem; color: var(--card-muted); line-height: 1.65; max-height: 0; opacity: 0; overflow: hidden;
     padding-bottom: 0;
@@ -254,7 +254,7 @@
     transition: opacity .3s ease, transform .3s ease;
   }
   .svc-v4 .card:hover .card__arrow, .svc-v4 .card:focus-visible .card__arrow { opacity: 1; transform: translateX(0); }
-  @media (max-width: 960px) { .svc-v4 .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1100px) { .svc-v4 .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .svc-v4 .grid { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) {
     .svc-v4 .card, .svc-v4 .card::after, .svc-v4 .card__icon, .svc-v4 .card__hint, .svc-v4 .card__arrow { transition: none; }
@@ -460,6 +460,71 @@
         <span class="card__body">
           <span class="card__title">شبكات وأجهزة بصمة</span>
           <span class="card__hint">شبكات سلكية ولاسلكية بتغطية قوية، وأجهزة بصمة نركبها ونضبطها على شبكتك.</span>
+        </span>
+        <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="#" class="card">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svWeb1" x1="6" y1="8" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7F03FC"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+              <linearGradient id="svWeb2" x1="12" y1="20" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#62B34F"/>
+                <stop offset=".5" stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="9" width="36" height="29" rx="4.5" fill="url(#svWeb1)"/>
+            <rect x="8.8" y="16.5" width="30.4" height="18.7" rx="2.4" fill="#fff"/>
+            <circle cx="11.5" cy="12.8" r="1.4" fill="#FF6B6B"/>
+            <circle cx="15.8" cy="12.8" r="1.4" fill="#FBBF24"/>
+            <circle cx="20.1" cy="12.8" r="1.4" fill="#24E8E6"/>
+            <rect x="11.8" y="19.5" width="24.4" height="6.2" rx="1.8" fill="url(#svWeb2)"/>
+            <rect x="11.8" y="28.2" width="12.5" height="2.4" rx="1.2" fill="#CBD5E1"/>
+            <rect x="11.8" y="31.8" width="8.5" height="2" rx="1" fill="#E9DDFF"/>
+            <circle cx="35.5" cy="34.5" r="7.2" fill="#fff" stroke="url(#svWeb1)" stroke-width="2"/>
+            <ellipse cx="35.5" cy="34.5" rx="3.4" ry="7" stroke="#51BAB4" stroke-width="1.5"/>
+            <path d="M28.6 34.5h13.8" stroke="#51BAB4" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="card__body">
+          <span class="card__title">مواقع إلكترونية</span>
+          <span class="card__hint">تصميم وتطوير مواقع احترافية متجاوبة تعكس هوية نشاطك.</span>
+        </span>
+        <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="#" class="card">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svIdea1" x1="12" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FBBF24"/>
+                <stop offset=".55" stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#7F03FC"/>
+              </linearGradient>
+              <linearGradient id="svIdea2" x1="26" y1="26" x2="43" y2="43" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7F03FC"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 4.5v3M11.6 9.6l2.1 2.1M36.4 9.6l-2.1 2.1M6.5 21h3M38.5 21h3" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M24 10.5c-5.8 0-10.5 4.6-10.5 10.3 0 3.7 1.9 6.6 4.4 8.6 1 .8 1.6 2 1.8 3.2l.2 1.2h8.2l.2-1.2c.2-1.2.8-2.4 1.8-3.2 2.5-2 4.4-4.9 4.4-8.6 0-5.7-4.7-10.3-10.5-10.3Z" fill="url(#svIdea1)"/>
+            <path d="M19.8 34.2h8.4v2.4a2.4 2.4 0 0 1-2.4 2.4h-3.6a2.4 2.4 0 0 1-2.4-2.4v-2.4Z" fill="#1E1537"/>
+            <path d="M21 20.8l-2.4 2.4 2.4 2.4M27 20.8l2.4 2.4-2.4 2.4M25 19.6l-2 7.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36.5" cy="35.5" r="7" fill="url(#svIdea2)" stroke="#fff" stroke-width="2"/>
+            <path d="M36.5 32.1v6.8M33.1 35.5h6.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="card__body">
+          <span class="card__title">نترجم فكرتك</span>
+          <span class="card__hint">لدينا فريق من المبرمجين يقوم بتحليل وتفصيل الأفكار البرمجية الخاصة وتحويلها إلى برنامج أو تطبيق حسب الطلب.</span>
         </span>
         <svg class="card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       </a>
