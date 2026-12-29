@@ -49,8 +49,6 @@
 
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', svc.summary);
-    var canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://alsahmsoft.com/service.html?id=' + encodeURIComponent(svc.id));
 
     var crumb = el('svcCrumb');
     if (crumb) crumb.innerHTML = '<a href="index.html">الرئيسية</a> <span class="pg-crumb__sep" aria-hidden="true">/</span> <a href="index.html#services">الخدمات</a> <span class="pg-crumb__sep" aria-hidden="true">/</span> <span aria-current="page">' + esc(svc.title) + '</span>';
@@ -98,33 +96,6 @@
     if (wa) {
       wa.setAttribute('href', 'https://wa.me/966554635042?text=' + encodeURIComponent('السلام عليكم، عايز أعرف أكتر عن خدمة: ' + svc.title));
     }
-
-    var ld = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Service',
-          name: svc.title,
-          description: svc.summary,
-          serviceType: svc.title,
-          areaServed: 'SA',
-          provider: { '@type': 'Organization', name: 'السهم سوفت', url: 'https://alsahmsoft.com/' },
-          url: 'https://alsahmsoft.com/service.html?id=' + encodeURIComponent(svc.id)
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://alsahmsoft.com/' },
-            { '@type': 'ListItem', position: 2, name: 'الخدمات', item: 'https://alsahmsoft.com/index.html#services' },
-            { '@type': 'ListItem', position: 3, name: svc.title, item: 'https://alsahmsoft.com/service.html?id=' + encodeURIComponent(svc.id) }
-          ]
-        }
-      ]
-    };
-    var script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(ld);
-    document.head.appendChild(script);
   }
 
   function start() {
