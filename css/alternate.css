@@ -51,6 +51,136 @@ main > section.svc-v4.sec-dark{--card:#FFFFFF;--text:#1B0B33;--card-muted:#5F567
 }
 .navbar__wa:active{transform:translateY(0)}
 
+/* ==========================================================================
+   قسم من مميزاتنا (Advantages)
+   ========================================================================== */
+.adv-sec{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding-block:clamp(56px,6.5vw,88px);
+  background:
+    radial-gradient(60% 55% at 12% 10%,rgba(127,3,252,.07),transparent 65%),
+    radial-gradient(55% 50% at 88% 92%,rgba(36,232,230,.10),transparent 68%),
+    linear-gradient(180deg,#F9F6FF 0%,#FFFFFF 42%,#FCFAFF 100%);
+  border-bottom:1px solid var(--line-2);
+}
+.adv-sec:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(127,3,252,.09) 1px,transparent 1px);
+  background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(80% 72% at 50% 45%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(80% 72% at 50% 45%,#000 0%,transparent 78%);
+}
+.adv-wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:24px}
+@media (max-width:640px){.adv-wrap{padding-inline:18px}}
+
+.adv-head{text-align:center;max-width:640px;margin:0 auto clamp(34px,4vw,52px)}
+.adv-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:#F2EAFF;border:1px solid #E1D0FF;
+  color:#5B0AB8;font-size:12.5px;font-weight:800;line-height:1.4;
+}
+.adv-eyebrow:before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,#7F03FC,#24E8E6);
+}
+.adv-title{
+  margin:14px 0 0;
+  font-size:clamp(1.85rem, calc(1.2rem + 2vw), 2.75rem);
+  font-weight:900;line-height:1.25;letter-spacing:-.015em;
+  background:linear-gradient(96deg,#1B0B33 0%,#6A02D4 55%,#0891B2 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.adv-lead{
+  margin:12px auto 0;font-size:clamp(14.5px,1.08vw,16.5px);
+  line-height:1.85;color:var(--body);font-weight:500;
+}
+
+.adv-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;list-style:none;margin:0;padding:0;
+}
+@media (max-width:1120px){.adv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (max-width:580px){.adv-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+
+.adv-card{
+  --adv-g:linear-gradient(135deg,#7F03FC,#A855F7);
+  --adv-glow:rgba(127,3,252,.28);
+  --adv-tint:rgba(127,3,252,.07);
+  --adv-accent:#7F03FC;
+  position:relative;display:flex;flex-direction:column;height:100%;
+  padding:24px 22px 26px;border-radius:22px;overflow:hidden;
+  background:#fff;border:1px solid #EBE4F7;
+  box-shadow:0 12px 30px -22px rgba(27,11,51,.22),0 2px 8px -4px rgba(27,11,51,.05);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease;
+}
+.adv-card:before{
+  content:"";position:absolute;top:0;inset-inline:0;height:3.5px;
+  background:var(--adv-g);opacity:0;transition:opacity .28s ease;
+}
+.adv-card:after{
+  content:"";position:absolute;top:-38px;inset-inline-start:-38px;
+  width:116px;height:116px;border-radius:50%;
+  background:var(--adv-tint);filter:blur(2px);
+  pointer-events:none;opacity:.65;transition:transform .35s ease,opacity .3s ease;
+}
+.adv-card:hover{
+  transform:translateY(-6px);
+  border-color:transparent;
+  box-shadow:
+    0 24px 48px -22px rgba(27,11,51,.26),
+    0 10px 26px -14px var(--adv-glow),
+    0 0 0 1.5px var(--adv-accent);
+}
+.adv-card:hover:before{opacity:1}
+.adv-card:hover:after{transform:scale(1.18);opacity:.95}
+
+.adv-card__top{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:18px;
+}
+.adv-ic{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:52px;height:52px;border-radius:16px;
+  background:var(--adv-g);color:#fff;
+  box-shadow:0 12px 24px -10px var(--adv-glow),inset 0 1px 0 rgba(255,255,255,.32);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.adv-ic svg{width:25px;height:25px}
+.adv-card:hover .adv-ic{transform:scale(1.07) rotate(-3deg)}
+
+.adv-num{
+  font-size:13px;font-weight:900;letter-spacing:.04em;
+  color:var(--adv-accent);
+  background:var(--adv-tint);
+  padding:4px 10px;border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+
+.adv-t{
+  position:relative;z-index:1;margin:0;
+  font-size:1.06rem;font-weight:800;line-height:1.45;color:var(--ink);
+}
+.adv-d{
+  position:relative;z-index:1;margin:10px 0 0;
+  font-size:.9rem;line-height:1.82;color:#5B5273;font-weight:400;
+}
+
+/* ألوان مميزة متناسقة لكل بطاقة */
+.adv-card--emerald{--adv-g:linear-gradient(135deg,#059669,#10B981);--adv-glow:rgba(16,185,129,.35);--adv-tint:rgba(16,185,129,.09);--adv-accent:#059669}
+.adv-card--sky{--adv-g:linear-gradient(135deg,#0284C7,#38BDF8);--adv-glow:rgba(14,165,233,.34);--adv-tint:rgba(14,165,233,.09);--adv-accent:#0284C7}
+.adv-card--amber{--adv-g:linear-gradient(135deg,#EA580C,#F59E0B);--adv-glow:rgba(245,158,11,.36);--adv-tint:rgba(245,158,11,.10);--adv-accent:#D97706}
+.adv-card--rose{--adv-g:linear-gradient(135deg,#DB2777,#F43F5E);--adv-glow:rgba(236,72,153,.34);--adv-tint:rgba(236,72,153,.09);--adv-accent:#DB2777}
+.adv-card--violet{--adv-g:linear-gradient(135deg,#6D28D9,#A855F7);--adv-glow:rgba(124,58,237,.35);--adv-tint:rgba(124,58,237,.09);--adv-accent:#6D28D9}
+.adv-card--cyan{--adv-g:linear-gradient(135deg,#0891B2,#22D3EE);--adv-glow:rgba(6,182,212,.34);--adv-tint:rgba(6,182,212,.09);--adv-accent:#0891B2}
+.adv-card--indigo{--adv-g:linear-gradient(135deg,#4338CA,#6366F1);--adv-glow:rgba(99,102,241,.35);--adv-tint:rgba(99,102,241,.09);--adv-accent:#4338CA}
+.adv-card--teal{--adv-g:linear-gradient(135deg,#0D9488,#2DD4BF);--adv-glow:rgba(20,184,166,.34);--adv-tint:rgba(20,184,166,.09);--adv-accent:#0F766E}
+
+@media (prefers-reduced-motion: reduce){
+  .adv-card,.adv-card:before,.adv-card:after,.adv-ic{transition:none}
+}
+
 /* التذييل */
 footer.site-footer.sec-dark{margin-top:0}
 .site-footer.sec-dark :is(h2,h3,h4,h5,strong,b){color:#fff}
