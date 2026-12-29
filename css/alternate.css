@@ -16,8 +16,24 @@ footer.site-footer.sec-dark{
 main > section.svc-v4.sec-dark{--card:#FFFFFF;--text:#1B0B33;--card-muted:#5F567A;padding-block:56px}
 .svc-v4.sec-dark .services__title{background:none;color:#fff}
 .svc-v4.sec-dark .services__lead{color:#D6C8F5}
-.svc-v4.sec-dark .card__icon{color:#6A02D4;background:#F1E7FF;border-color:#E3D0FF}
-.svc-v4.sec-dark .card:hover .card__icon{color:#fff;background:#7F03FC}
+.svc-v4.sec-dark .card__icon{
+  width:58px;height:58px;border-radius:16px;
+  color:#6A02D4;
+  background:
+    linear-gradient(145deg,#FFFFFF 0%,#F3EEFF 58%,#EAF7FF 100%) padding-box,
+    linear-gradient(135deg,rgba(127,3,252,.28),rgba(36,232,230,.32)) border-box;
+  border:1.5px solid transparent;
+  box-shadow:0 8px 20px -10px rgba(106,2,212,.28),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;
+}
+.svc-v4.sec-dark .card__icon svg{width:36px;height:36px}
+.svc-v4.sec-dark .card:hover .card__icon{
+  background:
+    linear-gradient(145deg,#FFFFFF 0%,#EFE6FF 55%,#E2F7FF 100%) padding-box,
+    linear-gradient(135deg,rgba(127,3,252,.65),rgba(36,232,230,.65)) border-box;
+  transform:translateY(-2px) scale(1.05);
+  box-shadow:0 14px 28px -10px rgba(127,3,252,.42),0 0 0 4px rgba(127,3,252,.07);
+}
 
 /* شريط الفاتورة ومدى */
 .lp-comp.sec-dark .lp-logo{background:#fff}

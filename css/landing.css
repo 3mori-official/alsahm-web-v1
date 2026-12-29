@@ -109,7 +109,7 @@
 .lp-trust{
   position:relative;
   display:grid;
-  grid-template-columns:minmax(0,.88fr) minmax(0,.78fr) minmax(0,1.14fr) minmax(0,1.24fr);
+  grid-template-columns:minmax(0,.88fr) minmax(0,.78fr) minmax(0,1.24fr) minmax(0,1.14fr);
   align-items:stretch;
   gap:0;
   margin:clamp(22px,2.4vw,34px) auto 0;

@@ -20,7 +20,7 @@
  <link rel="stylesheet" href="css/output.css">
  <link rel="stylesheet" href="css/theme.css">
  <link rel="stylesheet" href="css/pages.css">
- <link rel="stylesheet" href="css/landing.css?v=6">
+ <link rel="stylesheet" href="css/landing.css?v=7">
  <link rel="stylesheet" href="css/services.css">
  <script src="js/main.js" defer></script>
  <script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="js/chat.js";s.async=true;document.body.appendChild(s);},{once:true});</script>
@@ -51,7 +51,7 @@
  ]
 }
  </script>
-<link rel="stylesheet" href="css/alternate.css">
+<link rel="stylesheet" href="css/alternate.css?v=2">
 </head>
 
 <body class="bg-white text-body">
@@ -174,12 +174,12 @@
           <span><b>دعم فني <span dir="ltr">24/7</span></b><small>طوال أيام الأسبوع</small></span>
         </li>
         <li class="lp-trust__logo-item">
-          <img src="assets/partners/fatoora.png" alt="فاتورة — Fatoora" class="lp-trust__logo lp-trust__logo--fatoora" width="152" height="54" decoding="async">
-          <span class="lp-trust__logo-txt">التوافق مع المرحلة الثانية للفوترة الإلكترونية</span>
-        </li>
-        <li class="lp-trust__logo-item">
           <img src="assets/partners/zatca.svg" alt="هيئة الزكاة والضريبة والجمارك" class="lp-trust__logo lp-trust__logo--zatca" width="215" height="48" decoding="async">
           <span class="lp-trust__logo-txt">التوافق مع هيئة الزكاة والضريبة والجمارك</span>
+        </li>
+        <li class="lp-trust__logo-item">
+          <img src="assets/partners/fatoora.png" alt="فاتورة — Fatoora" class="lp-trust__logo lp-trust__logo--fatoora" width="152" height="54" decoding="async">
+          <span class="lp-trust__logo-txt">التوافق مع المرحلة الثانية للفوترة الإلكترونية</span>
         </li>
       </ul>
     </div>
@@ -242,10 +242,13 @@
   .svc-v4 .card__body { display: grid; gap: 4px; min-width: 0; flex: 1; }
   .svc-v4 .card__title { font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
   .svc-v4 .card__hint {
-    font-size: .95rem; color: var(--card-muted); line-height: 1.6; max-height: 0; opacity: 0; overflow: hidden;
-    transition: max-height .4s ease, opacity .4s ease;
+    font-size: .95rem; color: var(--card-muted); line-height: 1.65; max-height: 0; opacity: 0; overflow: hidden;
+    padding-bottom: 0;
+    transition: max-height .38s cubic-bezier(.2,.8,.2,1), opacity .3s ease, padding-bottom .3s ease;
   }
-  .svc-v4 .card:hover .card__hint, .svc-v4 .card:focus-visible .card__hint { max-height: 60px; opacity: 1; }
+  .svc-v4 .card:hover .card__hint, .svc-v4 .card:focus-visible .card__hint {
+    max-height: 220px; opacity: 1; padding-bottom: 4px;
+  }
   .svc-v4 .card__arrow {
     flex: 0 0 auto; width: 18px; height: 18px; color: var(--violet); opacity: 0; transform: translateX(6px);
     transition: opacity .3s ease, transform .3s ease;
@@ -268,7 +271,29 @@
     <li>
       <a href="service.html?id=desktop" class="card">
         <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svDesk1" x1="6" y1="8" x2="42" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7F03FC"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+              <linearGradient id="svDesk2" x1="16" y1="26" x2="32" y2="16" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#62B34F"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="8" width="36" height="25" rx="4.5" fill="url(#svDesk1)"/>
+            <rect x="9.5" y="11.5" width="29" height="18" rx="2.5" fill="#fff"/>
+            <rect x="12.5" y="14.5" width="23" height="2.4" rx="1.2" fill="#E9DDFF"/>
+            <circle cx="14.5" cy="15.7" r="1" fill="#7F03FC"/>
+            <circle cx="17.8" cy="15.7" r="1" fill="#51BAB4"/>
+            <rect x="13.5" y="22.8" width="4.2" height="4.4" rx="1.2" fill="#C4B5FD"/>
+            <rect x="19.9" y="19.8" width="4.2" height="7.4" rx="1.2" fill="url(#svDesk1)"/>
+            <rect x="26.3" y="21.2" width="4.2" height="6" rx="1.2" fill="#51BAB4"/>
+            <rect x="31.9" y="18.6" width="3" height="8.6" rx="1.2" fill="url(#svDesk2)"/>
+            <path d="M20.5 33h7l1.5 6h-10l1.5-6Z" fill="#7C3AED" fill-opacity=".85"/>
+            <rect x="14.5" y="38.2" width="19" height="3" rx="1.5" fill="#1E1537"/>
+          </svg>
         </span>
         <span class="card__body">
           <span class="card__title">برامج ديسكتوب</span>
@@ -280,7 +305,25 @@
     <li>
       <a href="service.html?id=cloud" class="card">
         <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.6 12.2 3.8 3.8 0 0 0 6.5 19z"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svCloud1" x1="7" y1="12" x2="42" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#62B34F"/>
+                <stop offset=".45" stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+              <linearGradient id="svCloud2" x1="12" y1="22" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7F03FC"/>
+                <stop offset="1" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+            <path d="M14.5 34.5h20a7.5 7.5 0 0 0 1.4-14.87A10.8 10.8 0 0 0 15.2 16.5a9 9 0 0 0-.7 18Z" fill="url(#svCloud1)"/>
+            <path d="M14.5 34.5h20a7.5 7.5 0 0 0 4.6-1.56c-.7-4.5-4.6-7.94-9.3-7.94-2.2 0-4.2.74-5.8 1.98a6.8 6.8 0 0 0-9.6 7.45c.03.02.07.07.1.07Z" fill="#fff" fill-opacity=".2"/>
+            <circle cx="24" cy="27.2" r="8.2" fill="#fff"/>
+            <path d="M24 22.8v6.2M20.9 25.9l3.1-3.1 3.1 3.1" stroke="url(#svCloud2)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20.2 31.1h7.6" stroke="#51BAB4" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="37.2" cy="14" r="3.6" fill="#7F03FC" stroke="#fff" stroke-width="1.6"/>
+          </svg>
         </span>
         <span class="card__body">
           <span class="card__title">برامج سحابية</span>
@@ -292,7 +335,30 @@
     <li>
       <a href="service.html?id=mobile" class="card">
         <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svMob1" x1="12" y1="5" x2="36" y2="43" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1E1537"/>
+                <stop offset=".6" stop-color="#6A02D4"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+              <linearGradient id="svMob2" x1="16" y1="14" x2="32" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#62B34F"/>
+              </linearGradient>
+            </defs>
+            <rect x="12.5" y="5" width="23" height="38" rx="5.5" fill="url(#svMob1)"/>
+            <rect x="15.5" y="9" width="17" height="28.5" rx="3" fill="#fff"/>
+            <rect x="20.5" y="6.8" width="7" height="1.6" rx=".8" fill="#fff" fill-opacity=".45"/>
+            <rect x="18" y="12.2" width="12" height="7.4" rx="2" fill="url(#svMob2)"/>
+            <path d="M20.6 16h6.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="18" y="22.2" width="5.2" height="5.2" rx="1.6" fill="#E9DDFF"/>
+            <rect x="24.8" y="22.2" width="5.2" height="5.2" rx="1.6" fill="#C7F2EE"/>
+            <rect x="18" y="29.6" width="12" height="2.4" rx="1.2" fill="#E2E8F0"/>
+            <rect x="18" y="33.4" width="8" height="2.2" rx="1.1" fill="#7F03FC" fill-opacity=".75"/>
+            <circle cx="24" cy="40.3" r="1.4" fill="#fff" fill-opacity=".8"/>
+            <circle cx="35.5" cy="11" r="4.2" fill="#62B34F" stroke="#fff" stroke-width="1.8"/>
+          </svg>
         </span>
         <span class="card__body">
           <span class="card__title">تطبيقات جوال</span>
@@ -304,7 +370,28 @@
     <li>
       <a href="service.html?id=devices" class="card">
         <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svDev1" x1="6" y1="15" x2="42" y2="31" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1E1537"/>
+                <stop offset="1" stop-color="#6A02D4"/>
+              </linearGradient>
+              <linearGradient id="svDev2" x1="15" y1="6" x2="33" y2="16" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#62B34F"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+            </defs>
+            <rect x="14.5" y="6.5" width="19" height="11" rx="2.2" fill="url(#svDev2)"/>
+            <rect x="6.5" y="15.5" width="35" height="16" rx="4.5" fill="url(#svDev1)"/>
+            <circle cx="35.5" cy="21" r="2" fill="#24E8E6"/>
+            <circle cx="30" cy="21" r="1.4" fill="#62B34F"/>
+            <rect x="12.5" y="25.5" width="23" height="2.4" rx="1.2" fill="#fff" fill-opacity=".22"/>
+            <path d="M14 26.8h20v12.8a2.2 2.2 0 0 1-2.2 2.2H16.2A2.2 2.2 0 0 1 14 39.6V26.8Z" fill="#fff" stroke="#CBD5E1" stroke-width="1.3"/>
+            <rect x="17.8" y="30.6" width="12.4" height="2" rx="1" fill="#7F03FC"/>
+            <rect x="17.8" y="34.4" width="8.2" height="1.9" rx=".95" fill="#94A3B8"/>
+            <rect x="17.8" y="37.8" width="5.6" height="1.8" rx=".9" fill="#51BAB4"/>
+            <rect x="27.2" y="34.4" width="4.4" height="4.4" rx=".8" fill="#1E1537"/>
+          </svg>
         </span>
         <span class="card__body">
           <span class="card__title">أجهزة وملحقاتها</span>
@@ -316,7 +403,28 @@
     <li>
       <a href="#" class="card">
         <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svShop1" x1="8" y1="8" x2="40" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7F03FC"/>
+                <stop offset="1" stop-color="#D946EF"/>
+              </linearGradient>
+              <linearGradient id="svShop2" x1="10" y1="20" x2="38" y2="41" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+            </defs>
+            <path d="M10.5 21h27v18.5a2.5 2.5 0 0 1-2.5 2.5H13a2.5 2.5 0 0 1-2.5-2.5V21Z" fill="url(#svShop2)"/>
+            <rect x="14.5" y="25.5" width="9" height="8" rx="1.8" fill="#fff"/>
+            <path d="M26.5 28a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14h-8V28Z" fill="#1E1537" fill-opacity=".86"/>
+            <circle cx="32.2" cy="34.5" r="1.2" fill="#24E8E6"/>
+            <path d="M7.5 16.5 10.6 7.8A2.5 2.5 0 0 1 13 6h22a2.5 2.5 0 0 1 2.4 1.8l3.1 8.7Z" fill="url(#svShop1)"/>
+            <path d="M7.5 16.5a5.5 5.5 0 0 0 11 0 5.5 5.5 0 0 0 11 0 5.5 5.5 0 0 0 11 0Z" fill="#fff" fill-opacity=".92"/>
+            <path d="M7.5 16.5a5.5 5.5 0 0 0 11 0h-11ZM29.5 16.5a5.5 5.5 0 0 0 11 0h-11Z" fill="#7F03FC" fill-opacity=".88"/>
+            <path d="M18.5 16.5a5.5 5.5 0 0 0 11 0h-11Z" fill="#24E8E6"/>
+            <circle cx="39" cy="37" r="6" fill="#62B34F" stroke="#fff" stroke-width="2"/>
+            <path d="M36.3 37l1.8 1.9 3.6-3.7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </span>
         <span class="card__body">
           <span class="card__title">تجهيز متاجر إلكترونية</span>
@@ -328,7 +436,25 @@
     <li>
       <a href="#" class="card">
         <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M12 12L5 16.5M12 12l7 4.5"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="svNet1" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#62B34F"/>
+                <stop offset=".48" stop-color="#51BAB4"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+              <linearGradient id="svNet2" x1="14" y1="12" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7F03FC"/>
+                <stop offset="1" stop-color="#0094D3"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 11.5v7M12.5 31l7.8-4.4M35.5 31l-7.8-4.4" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10.8" fill="url(#svNet1)" fill-opacity=".14" stroke="url(#svNet1)" stroke-width="1.8"/>
+            <path d="M18.6 24.4a5.4 5.4 0 0 1 10.8 0v1.6M20.8 25.8v-1.2a3.2 3.2 0 0 1 6.4 0v2.8c0 1.4-.4 2.7-1.1 3.7M24 23.6v3.6c0 1.6-.6 3.1-1.6 4.2M19.8 29.5c.8-.9 1.3-2 1.4-3.2" stroke="url(#svNet2)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="9" r="4.2" fill="#7F03FC" stroke="#fff" stroke-width="1.6"/>
+            <circle cx="10.5" cy="33" r="4.2" fill="#0094D3" stroke="#fff" stroke-width="1.6"/>
+            <circle cx="37.5" cy="33" r="4.2" fill="#62B34F" stroke="#fff" stroke-width="1.6"/>
+          </svg>
         </span>
         <span class="card__body">
           <span class="card__title">شبكات وأجهزة بصمة</span>
