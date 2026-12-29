@@ -84,7 +84,7 @@
       var q = attrRecords[j], w = isEn ? q.en : q.ar;
       if (q.el.getAttribute(q.name) !== w) q.el.setAttribute(q.name, w);
     }
-    if (titleRec) document.title = isEn ? titleRec.en : titleRec.ar;
+    document.title = 'السهم سوفت';
     updateToggle(isEn);
   }
 

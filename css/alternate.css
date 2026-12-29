@@ -1,0 +1,32 @@
+/* الصفحة الرئيسية: بلوك فاتح وبلوك غامق بالتبادل.
+   لإرجاع أي قسم فاتح: احذف كلاس sec-dark من وسمه في index.html */
+main > section.sec-dark,
+footer.site-footer.sec-dark{
+  background:radial-gradient(70% 60% at 50% 0%,rgba(127,3,252,.32),transparent 70%),#22084A;
+  border:0;color:#F4EEFF;
+}
+/* العناوين والنصوص المباشرة */
+.sec-dark .h-section,.sec-dark .lede,
+.sec-dark .max-w-2xl p,
+.sec-dark .lp-comp__txt b{color:#fff}
+.sec-dark .lede,.sec-dark .max-w-2xl p,.sec-dark .lp-comp__txt span{color:#D6C8F5}
+.sec-dark .eyebrow{background:#F1E7FF;border-color:#F1E7FF;color:#5B0AB8}
+
+/* خدماتنا: كروت فاتحة */
+main > section.svc-v4.sec-dark{--card:#FFFFFF;--text:#1B0B33;--card-muted:#5F567A;padding-block:56px}
+.svc-v4.sec-dark .services__title{background:none;color:#fff}
+.svc-v4.sec-dark .services__lead{color:#D6C8F5}
+.svc-v4.sec-dark .card__icon{color:#6A02D4;background:#F1E7FF;border-color:#E3D0FF}
+.svc-v4.sec-dark .card:hover .card__icon{color:#fff;background:#7F03FC}
+
+/* شريط الفاتورة ومدى */
+.lp-comp.sec-dark .lp-logo{background:#fff}
+
+/* التذييل */
+footer.site-footer.sec-dark{margin-top:0}
+.site-footer.sec-dark :is(h2,h3,h4,h5,strong,b){color:#fff}
+.site-footer.sec-dark :is(p,a,li,span,small,div){color:#D6C8F5}
+.site-footer.sec-dark a:hover{color:#fff}
+.site-footer.sec-dark svg{color:#C9A6FF}
+.site-footer.sec-dark .footer-brand > img{filter:brightness(0) invert(1)}
+.site-footer.sec-dark *{border-color:rgba(255,255,255,.14)}

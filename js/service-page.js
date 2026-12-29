@@ -28,7 +28,7 @@
   }
 
   function notFound() {
-    document.title = 'الخدمة غير موجودة | السهم سوفت';
+    document.title = 'السهم سوفت';
     var t = el('svcTitle'); if (t) t.textContent = 'الخدمة غير موجودة';
     var tag = el('svcTagline');
     if (tag) tag.textContent = 'يمكن الرابط قديم أو الخدمة اتغيّر اسمها. تقدر تشوف كل الخدمات من الرئيسية.';
@@ -45,7 +45,7 @@
   }
 
   function render(svc) {
-    document.title = svc.title + ' | خدمات السهم سوفت';
+    document.title = 'السهم سوفت';
 
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', svc.summary);
