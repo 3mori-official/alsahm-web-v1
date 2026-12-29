@@ -144,15 +144,13 @@
   background:linear-gradient(180deg,transparent 0%,rgba(127,3,252,.18) 50%,transparent 100%);
   pointer-events:none;
 }
-.lp-tick{
+.lp-tico{
   display:inline-flex;align-items:center;justify-content:center;flex:none;
-  width:24px;height:24px;border-radius:50%;
-  background:linear-gradient(135deg,#F3ECFF,#E8DBFF);
-  border:1px solid rgba(127,3,252,.22);
-  color:var(--brand);
-  box-shadow:0 4px 10px -4px rgba(127,3,252,.35);
+  width:42px;height:42px;
+  transition:transform .28s var(--ease);
 }
-.lp-tick svg{width:13px;height:13px}
+.lp-tico svg{width:42px;height:42px;display:block}
+.lp-trust li:hover .lp-tico{transform:scale(1.06)}
 .lp-trust b{display:block;font-size:clamp(13px,1.02vw,14.5px);font-weight:800;color:var(--ink);line-height:1.45}
 .lp-trust small{display:block;font-size:clamp(11.5px,.82vw,12.5px);color:var(--muted);line-height:1.55;margin-top:1px}
 .lp-trust li.lp-trust__logo-item{align-items:center;gap:12px}
