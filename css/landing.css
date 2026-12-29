@@ -453,3 +453,10 @@ html.lp-nomotion .lp-frame{transform:none !important}
    هيرو بعرض الشاشة — عنوان على عرض الصفحة وأربع مميزات في صف واحد
    -------------------------------------------------------------------------- */
 .lp-hero .lp-wrap{max-width:none;padding-inline:clamp(18px,4vw,72px)}
+
+/* ===== توافق عنوان الهيرو على الموبايل ===== */
+@media (max-width:640px){
+  .lp-h1{font-size:clamp(1.55rem,8.4vw,3.2rem);line-height:1.4;letter-spacing:0}
+  .lp-trust{margin-top:22px;gap:16px 12px}
+  .lp-trust li{justify-content:flex-start;gap:7px}
+}
