@@ -38,6 +38,19 @@ main > section.svc-v4.sec-dark{--card:#FFFFFF;--text:#1B0B33;--card-muted:#5F567
 /* شريط الفاتورة ومدى */
 .lp-comp.sec-dark .lp-logo{background:#fff}
 
+/* زر واتساب في الهيدر */
+.navbar__wa{
+  background:#177B3A;border-color:#177B3A;color:#fff;
+  border-radius:14px;padding:0 20px;gap:8px;font-weight:800;
+  box-shadow:0 10px 22px -12px rgba(23,123,58,.55);
+}
+.navbar__wa svg{width:19px;height:19px}
+.navbar__wa:hover{
+  background:#12632E;border-color:#12632E;color:#fff;
+  transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(23,123,58,.65);
+}
+.navbar__wa:active{transform:translateY(0)}
+
 /* التذييل */
 footer.site-footer.sec-dark{margin-top:0}
 .site-footer.sec-dark :is(h2,h3,h4,h5,strong,b){color:#fff}
