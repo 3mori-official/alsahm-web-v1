@@ -99,25 +99,102 @@
 /* .lp-sub span{display:block}
 .lp-sub span+span{margin-top:.35em;color:var(--ink-2)} */
 
-/* عناصر الثقة */
+/* عناصر الثقة — شريط موحّد بإطار احترافي */
 .lp-trust{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(14px,1.8vw,34px);
-  margin:clamp(14px,1.6vw,26px) auto 0;max-width:1080px;
-  list-style:none;padding:0;text-align:start;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,.78fr) minmax(0,1.14fr) minmax(0,1.24fr);
+  align-items:stretch;
+  gap:0;
+  margin:clamp(22px,2.4vw,34px) auto 0;
+  max-width:1200px;
+  list-style:none;
+  padding:8px;
+  text-align:start;
+  border-radius:20px;
+  border:1.5px solid transparent;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(252,250,255,.92) 100%) padding-box,
+    linear-gradient(125deg,rgba(127,3,252,.36) 0%,rgba(164,92,255,.18) 42%,rgba(36,232,230,.34) 76%,rgba(127,3,252,.26) 100%) border-box;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:
+    0 22px 48px -28px rgba(27,11,51,.22),
+    0 6px 18px -8px rgba(127,3,252,.12),
+    inset 0 1px 0 rgba(255,255,255,.96);
 }
-.lp-trust li{display:flex;align-items:flex-start;justify-content:center;gap:10px}
+.lp-trust li{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  padding:14px clamp(12px,1.5vw,22px);
+  border-radius:14px;
+  transition:background-color .25s var(--ease);
+}
+.lp-trust li:hover{background:rgba(127,3,252,.035)}
+.lp-trust li+li:before{
+  content:"";
+  position:absolute;
+  inset-inline-start:0;
+  top:18%;
+  bottom:18%;
+  width:1px;
+  background:linear-gradient(180deg,transparent 0%,rgba(127,3,252,.18) 50%,transparent 100%);
+  pointer-events:none;
+}
 .lp-tick{
   display:inline-flex;align-items:center;justify-content:center;flex:none;
-  width:20px;height:20px;border-radius:50%;margin-top:1px;
-  background:var(--brand-tint);border:1px solid var(--brand-soft);color:var(--brand);
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#F3ECFF,#E8DBFF);
+  border:1px solid rgba(127,3,252,.22);
+  color:var(--brand);
+  box-shadow:0 4px 10px -4px rgba(127,3,252,.35);
 }
-.lp-tick svg{width:12px;height:12px}
-.lp-trust b{display:block;font-size:clamp(13px,1.05vw,15px);font-weight:800;color:var(--ink);line-height:1.55}
-.lp-trust small{display:block;font-size:clamp(11.5px,.85vw,13px);color:var(--muted);line-height:1.65}
-@media (max-width:980px){.lp-trust{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;gap:14px 22px}}
-@media (max-width:520px){.lp-trust{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;gap:12px 14px}}
-@media (max-width:340px){.lp-trust{grid-template-columns:minmax(0,1fr);max-width:300px}}
+.lp-tick svg{width:13px;height:13px}
+.lp-trust b{display:block;font-size:clamp(13px,1.02vw,14.5px);font-weight:800;color:var(--ink);line-height:1.45}
+.lp-trust small{display:block;font-size:clamp(11.5px,.82vw,12.5px);color:var(--muted);line-height:1.55;margin-top:1px}
+.lp-trust li.lp-trust__logo-item{align-items:center;gap:12px}
+.lp-trust__logo{display:block;width:auto;height:auto;flex:none}
+.lp-trust__logo--fatoora{height:38px}
+.lp-trust__logo--zatca{height:36px}
+.lp-trust__logo-txt{
+  font-size:clamp(11.5px,.84vw,12.5px);font-weight:700;color:var(--muted);
+  line-height:1.55;text-align:start;max-width:19ch;
+}
+@media (max-width:1080px){
+  .lp-trust{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;padding:6px}
+  .lp-trust li{padding:16px 18px}
+  .lp-trust li:nth-child(odd):before{display:none}
+  .lp-trust li:nth-child(n+3):after{
+    content:"";position:absolute;top:0;inset-inline:12%;height:1px;
+    background:linear-gradient(90deg,transparent 0%,rgba(127,3,252,.16) 50%,transparent 100%);
+    pointer-events:none;
+  }
+}
+@media (max-width:600px){
+  .lp-trust{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;padding:6px;border-radius:18px}
+  .lp-trust li{padding:13px 12px}
+  .lp-trust li.lp-trust__logo-item{grid-column:1 / -1;justify-content:center;padding:14px 16px}
+  .lp-trust li.lp-trust__logo-item:before{display:none}
+  .lp-trust li.lp-trust__logo-item:after{
+    content:"";position:absolute;top:0;inset-inline:10%;height:1px;
+    background:linear-gradient(90deg,transparent 0%,rgba(127,3,252,.16) 50%,transparent 100%);
+    pointer-events:none;
+  }
+  .lp-trust__logo--fatoora{height:35px}
+  .lp-trust__logo--zatca{height:33px}
+}
+@media (max-width:340px){
+  .lp-trust{grid-template-columns:minmax(0,1fr);max-width:300px}
+  .lp-trust li+li:before{display:none}
+  .lp-trust li+li:after{
+    content:"";position:absolute;top:0;inset-inline:10%;height:1px;
+    background:linear-gradient(90deg,transparent 0%,rgba(127,3,252,.16) 50%,transparent 100%);
+    pointer-events:none;
+  }
+}
 
 /* --------------------------------------------------------------------------
    3) إطار المتصفح — واجهة النظام
