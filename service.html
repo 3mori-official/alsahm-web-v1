@@ -18,12 +18,12 @@
  <link rel="stylesheet" href="css/theme.css">
  <link rel="stylesheet" href="css/pages.css">
  <link rel="stylesheet" href="css/site.css">
- <link rel="stylesheet" href="css/services.css">
+ <link rel="stylesheet" href="css/services.css?v=7">
  <script src="js/main.js" defer></script>
  <script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="js/chat.js";s.async=true;document.body.appendChild(s);},{once:true});</script>
  <script src="js/i18n.js" defer></script>
- <script src="js/services.js" defer></script>
- <script src="js/service-page.js" defer></script>
+ <script src="js/services.js?v=2" defer></script>
+ <script src="js/service-page.js?v=3" defer></script>
 
 </head>
 
@@ -81,7 +81,7 @@
 </aside>
 
  <main id="main" dir="rtl">
-<section class="phe">
+<section class="phe" id="svcHero">
   <div class="wrap phe__grid">
     <div class="phe__main">
       <nav class="pg-crumb" id="svcCrumb" aria-label="مسار التنقل"></nav>
@@ -105,16 +105,212 @@
         <a class="btn btn-outline btn-sm" href="index.html#services">كل الخدمات</a>
       </div>
     </div>
+
+    <div class="svc-reel" id="svcReel" hidden>
+      <div class="svc-reel__info">
+        <span class="svc-reel__eye" id="svcReelEyebrow"></span>
+        <h2 class="svc-reel__h" id="svcReelHeading"></h2>
+        <p class="svc-reel__p" id="svcReelDesc"></p>
+        <ul class="svc-reel__list" id="svcReelList"></ul>
+        <div class="svc-reel__ctas">
+          <a class="btn btn-primary" href="contact.html">اطلب الخدمة</a>
+          <a class="btn btn-wa" id="svcReelWa" href="https://wa.me/966554635042" target="_blank" rel="noopener">اسأل على واتساب</a>
+          <a class="btn btn-ghost-dark" id="svcReelFb" href="https://www.facebook.com/reel/1391961153129159" target="_blank" rel="noopener">مشاهدة على فيسبوك</a>
+        </div>
+      </div>
+
+      <div class="svc-reel__media">
+        <div class="svc-phone" aria-label="معاينة فيديو تجهيز المتاجر">
+          <div class="svc-phone__screen">
+            <iframe
+              id="svcReelFrame"
+              title="فيديو تجهيز المتاجر — السهم سوفت"
+              loading="lazy"
+              scrolling="no"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            <button type="button" class="svc-reel__cover" id="svcReelCover" aria-label="تشغيل فيديو تجهيز المتاجر">
+              <img src="assets/store-reel-cover.jpg" alt="معاينة فيديو تجهيز المتاجر" class="svc-reel__cover-img">
+              <span class="svc-reel__cover-shade" aria-hidden="true"></span>
+              <span class="svc-reel__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.2-6.8L8 5.2Z"/></svg>
+              </span>
+            </button>
+          </div>
+          <img class="svc-phone__frame" src="assets/iphone-frame.png" alt="" width="675" height="1382" aria-hidden="true">
+        </div>
+        <a class="svc-reel__fallback" href="https://www.facebook.com/reel/1391961153129159" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.8-.1-1.6-.2-2.4-.2-2.4 0-4 1.5-4 4.1V11H7.6v3h2.7v8h3.2Z"/></svg>
+          <span>افتح الفيديو مباشرة على فيسبوك</span>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="wrap" data-svc-body>
+<section class="wrap" data-svc-body id="svcDefaultBody">
   <div class="svc-body">
     <div>
       <div class="svc-intro" id="svcIntro"></div>
       <div class="svc-sub"><h2>مميزات الخدمة</h2></div>
       <div class="svc-feats" id="svcFeats"></div>
       <p class="svc-note" id="svcNote" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- باقات تجهيز المتاجر + جدول المقارنة (تظهر فقط في store-setup) -->
+<section class="wrap stp-sec" id="storePackages" hidden aria-labelledby="stpTitle">
+  <header class="stp-head">
+    <span class="eyebrow">باقات تجهيز المتاجر الإلكترونية</span>
+    <h2 class="stp-title" id="stpTitle">اختر الباقة المناسبة لمرحلة متجرك</h2>
+    <p class="stp-lead">سواء كنت تريد تطوير متجرك الحالي أو تأسيس متجر جديد متكامل على منصة سلة، هذه الباقتان تغطيان كل ما تحتاجه للانطلاق.</p>
+  </header>
+
+  <div class="stp-grid">
+    <!-- باقة 520 ريال -->
+    <article class="stp-card">
+      <div class="stp-card__head">
+        <span class="stp-badge">تطوير متجر قائم</span>
+        <h3 class="stp-card__t">باقة إعادة تصميم متجرك الإلكتروني</h3>
+        <p class="stp-card__d">خلي متجرك يظهر بشكل أكثر احترافية، وتنظيم أفضل، وتجربة أسهل لعملائك.</p>
+        <div class="stp-price">
+          <b>520</b>
+          <span>ريال فقط</span>
+        </div>
+      </div>
+
+      <div class="stp-groups">
+        <div class="stp-group">
+          <h4>تحسين وتجهيز المتجر</h4>
+          <ul>
+            <li>تعديل إعدادات المتجر باحترافية</li>
+            <li>تنظيم وترتيب الأقسام</li>
+            <li>تحسين تجربة تصفح العميل</li>
+          </ul>
+        </div>
+        <div class="stp-group">
+          <h4>تطوير التصميم والواجهة</h4>
+          <ul>
+            <li>تصميم 3 بنرات احترافية للواجهة الرئيسية</li>
+            <li>تحسين الشكل العام بما يتناسب مع هوية نشاطك</li>
+            <li>تحسين عرض المنتجات والأقسام</li>
+            <li>إضافة أيقونة واتساب عائمة</li>
+          </ul>
+        </div>
+        <div class="stp-group">
+          <h4>ربط الخدمات الأساسية</h4>
+          <ul>
+            <li>مراجعة وربط بوابات الدفع: Apple Pay – مدى – Visa – Mastercard – STC Pay – Google Pay</li>
+            <li>تجهيز الأدوات الأساسية الخاصة بالمتجر</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stp-notes">
+        <p class="stp-notes__t">ملاحظات:</p>
+        <ul>
+          <li>السعر لا يشمل الدومين في حال الحاجة لنطاق جديد</li>
+          <li>الخدمة لا تشمل SEO</li>
+          <li>بعد تأكيد الطلب سيتواصل معك فريق السهم سوفت لفهم متطلبات التطوير</li>
+          <li>الدعم الفني متوفر للاستفسارات المتعلقة بالخدمة</li>
+        </ul>
+      </div>
+
+      <a class="btn btn-outline stp-cta" target="_blank" rel="noopener"
+         href="https://wa.me/966554635042?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20(520%20%D8%B1%D9%8A%D8%A7%D9%84)">
+        ابدأ تطوير متجرك الآن
+      </a>
+    </article>
+
+    <!-- باقة 799 ريال -->
+    <article class="stp-card stp-card--featured">
+      <div class="stp-card__head">
+        <span class="stp-badge stp-badge--hot">الأكثر شمولاً · تأسيس متكامل</span>
+        <h3 class="stp-card__t">الباقة الأساسية – تأسيس متجر إلكتروني على منصة سلة</h3>
+        <p class="stp-card__d">ابدأ متجرك الإلكتروني بشكل احترافي ومتكامل على منصة سلة، مع تجهيز أهم الإعدادات والخدمات التي تحتاجها للانطلاق.</p>
+        <div class="stp-price">
+          <b>799</b>
+          <span>ريال فقط</span>
+        </div>
+      </div>
+
+      <div class="stp-groups">
+        <div class="stp-group">
+          <h4>التأسيس والإعدادات الأساسية</h4>
+          <ul>
+            <li>إنشاء متجر إلكتروني على منصة سلة</li>
+            <li>ضبط الإعدادات الأساسية: وسائل التواصل، وصف المتجر، والكلمات المفتاحية</li>
+            <li>توثيق المتجر</li>
+            <li>إضافة وتنظيم الأقسام</li>
+          </ul>
+        </div>
+        <div class="stp-group">
+          <h4>الدفع والشحن والصفحات</h4>
+          <ul>
+            <li>ربط بوابات الدفع المتاحة على منصة سلة: مدى – Apple Pay – Visa – STC Pay</li>
+            <li>ربط شركات الشحن والتوصيل</li>
+            <li>إضافة الصفحات الضرورية: من نحن، سياسة الخصوصية، الشروط والأحكام، تواصل معنا</li>
+          </ul>
+        </div>
+        <div class="stp-group">
+          <h4>التصميم والمنتجات</h4>
+          <ul>
+            <li>تصميم 3 بنرات احترافية</li>
+            <li>رفع 15 منتج (غير شامل كتابة وصف المنتجات أو تصميم الصور)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stp-notes">
+        <p class="stp-notes__t">ملاحظات مهمة:</p>
+        <ul>
+          <li>السعر لا يشمل رسوم اشتراك سلة أو الدومين أو أي رسوم خارجية أخرى</li>
+          <li>بعد تأكيد الطلب سيتواصل معك فريق خبراء المنصات لفهم متطلبات متجرك بشكل كامل</li>
+          <li>يتوفر دعم فني للمساعدة في الاستفسارات والمشاكل المتعلقة بالخدمة</li>
+          <li>يرجى التأكد من كتابة معلومات التواصل بشكل صحيح</li>
+        </ul>
+      </div>
+
+      <a class="btn btn-primary stp-cta" target="_blank" rel="noopener"
+         href="https://wa.me/966554635042?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B9%D9%84%D9%89%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%B3%D9%84%D8%A9%20(799%20%D8%B1%D9%8A%D8%A7%D9%84)">
+        ابدأ متجرك الإلكتروني الآن
+      </a>
+    </article>
+  </div>
+
+  <!-- جدول المقارنة بين الباقتين -->
+  <div class="stp-cmp">
+    <div class="stp-cmp__head">
+      <h3>مقارنة سريعة بين الباقتين</h3>
+      <p>اعرف الفرق بين كل بند في الباقتين قبل اختيار الأنسب لنشاطك.</p>
+    </div>
+    <div class="stp-tbl-wrap">
+      <table class="stp-tbl">
+        <thead>
+          <tr>
+            <th>البند / الميزة</th>
+            <th>إعادة التصميم<small>520 ريال</small></th>
+            <th class="is-hot">تأسيس على سلة<small>799 ريال</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>إنشاء متجر جديد على منصة سلة</td><td class="c-no">—</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>إعداد وتعديل إعدادات المتجر</td><td class="c-yes">✓</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>إضافة وسائل التواصل ووصف المتجر والكلمات المفتاحية</td><td class="c-no">—</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>تنظيم وترتيب الأقسام</td><td class="c-yes">✓</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>تحسين تجربة التصفح وعرض المنتجات</td><td class="c-yes">✓</td><td class="c-no is-hot">—</td></tr>
+          <tr><td>تصميم 3 بنرات احترافية</td><td class="c-yes">✓</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>إضافة أيقونة واتساب عائمة</td><td class="c-yes">✓</td><td class="c-no is-hot">—</td></tr>
+          <tr><td>ربط بوابات الدفع الإلكترونية</td><td class="c-txt">مراجعة وربط 6 بوابات</td><td class="c-txt is-hot">ربط 4 بوابات (سلة)</td></tr>
+          <tr><td>ربط شركات الشحن والتوصيل</td><td class="c-no">—</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>إضافة الصفحات الضرورية (4 صفحات)</td><td class="c-no">—</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>توثيق المتجر</td><td class="c-no">—</td><td class="c-yes is-hot">✓</td></tr>
+          <tr><td>رفع المنتجات</td><td class="c-no">—</td><td class="c-txt is-hot">15 منتج</td></tr>
+          <tr><td>السعر</td><td class="c-price">520 ريال</td><td class="c-price is-hot">799 ريال</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
