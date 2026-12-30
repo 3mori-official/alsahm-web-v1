@@ -551,3 +551,36 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 @media (max-width:400px){
   .svc-phone{width:262px}
 }
+
+/* ===== جدول المقارنة بنفسجي ===== */
+.stp-cmp{
+  padding:clamp(28px,3.4vw,44px) clamp(18px,2.6vw,32px);
+  border-radius:26px;
+  background:
+    radial-gradient(62% 58% at 50% 0%,rgba(127,3,252,.42),transparent 70%),
+    #22084A;
+  color:#F4EEFF;
+  box-shadow:0 28px 60px -30px rgba(27,11,51,.55);
+}
+.stp-cmp__head h3{color:#fff}
+.stp-cmp__head p{color:#D9CCFA}
+.stp-tbl-wrap{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:none;
+}
+.stp-tbl th,.stp-tbl td{border-bottom:1px solid rgba(255,255,255,.1)}
+.stp-tbl th:first-child,.stp-tbl td:first-child{color:#F4EEFF}
+.stp-tbl thead th{
+  background:rgba(255,255,255,.06);color:#fff;border-bottom:1.5px solid rgba(255,255,255,.16);
+}
+.stp-tbl thead th small{color:#C9B6EE}
+.stp-tbl .is-hot{background:rgba(127,3,252,.18)}
+.stp-tbl thead .is-hot{background:rgba(127,3,252,.4);color:#fff}
+.stp-tbl thead .is-hot small{color:#E4D7FF}
+.stp-tbl tbody tr:hover td{background:rgba(255,255,255,.05)}
+.stp-tbl .c-yes{color:#4EE0A0}
+.stp-tbl .c-no{color:#7E6FA3}
+.stp-tbl .c-txt{color:#E4D7FF}
+.stp-tbl .c-price{color:#fff;background:rgba(255,255,255,.08)}
+.stp-tbl .c-price.is-hot{color:#fff;background:rgba(127,3,252,.4)}
