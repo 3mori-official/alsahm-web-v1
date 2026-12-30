@@ -103,7 +103,7 @@
       hero.classList.add('phe--purple');
       reelWrap.hidden = false;
 
-      var rEye = el('svcReelEyebrow'); if (rEye) rEye.textContent = svc.reel.eyebrow || '';
+      var rEye = el('svcReelEyebrow'); if (rEye) { rEye.textContent = svc.reel.eyebrow || ''; rEye.hidden = !svc.reel.eyebrow; }
       var rH = el('svcReelHeading'); if (rH) rH.textContent = svc.reel.heading || '';
       var rD = el('svcReelDesc'); if (rD) rD.textContent = svc.reel.desc || '';
       var rList = el('svcReelList');

@@ -288,8 +288,9 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 
 .svc-reel{
   display:grid;
-  grid-template-columns:minmax(0,1.12fr) auto;
-  gap:clamp(28px,4vw,56px);
+  grid-template-columns:auto auto;
+  justify-content:center;
+  gap:clamp(20px,2.6vw,36px);
   align-items:center;
   max-width:1040px;width:100%;margin-inline:auto;
   padding:clamp(22px,2.8vw,36px);
@@ -300,7 +301,7 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
 }
-.svc-reel__info{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:start}
+.svc-reel__info{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:start;max-width:520px;width:100%;}
 .svc-reel__eye{
   display:inline-flex;align-items:center;gap:8px;
   padding:5px 13px;border-radius:999px;
