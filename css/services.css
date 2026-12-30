@@ -603,13 +603,13 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
   gap:clamp(14px,2vw,22px);margin-top:8px;
 }
 .clients-card{
-  display:block;border-radius:18px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;border-radius:18px;overflow:hidden;
   border:1px solid var(--line);background:#fff;
   box-shadow:0 16px 36px -26px rgba(27,11,51,.25);
   transition:transform .2s ease,box-shadow .2s ease;
 }
 .clients-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(27,11,51,.35)}
-.clients-card img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.clients-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;padding:clamp(18px,2.4vw,30px);background:#fff}
 
 /* عنوان "من أعمالنا" في النص */
 .clients-head{text-align:center;max-width:720px;margin:0 auto clamp(28px,3.6vw,44px)}
