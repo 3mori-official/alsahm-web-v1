@@ -122,7 +122,9 @@
 
       var rFrame = el('svcReelFrame');
       var rCover = el('svcReelCover');
-      var embedBase = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(svc.reel.url) + '&show_text=false&width=320';
+      var embedBase = svc.reel.youtubeId
+        ? 'https://www.youtube.com/embed/' + encodeURIComponent(svc.reel.youtubeId) + '?rel=0&modestbranding=1&playsinline=1'
+        : 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(svc.reel.url) + '&show_text=false&width=320';
       if (rCover && rFrame) {
         rCover.addEventListener('click', function () {
           rFrame.setAttribute('src', embedBase + '&autoplay=1');
