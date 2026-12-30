@@ -584,3 +584,14 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 .stp-tbl .c-txt{color:#E4D7FF}
 .stp-tbl .c-price{color:#fff;background:rgba(255,255,255,.08)}
 .stp-tbl .c-price.is-hot{color:#fff;background:rgba(127,3,252,.4)}
+
+/* شيل المساحة البنفسجي اللي تحت الكارت في صفحة تجهيز المتاجر */
+.phe.phe--purple{padding-bottom:0}
+
+/* العنوان فوق الكارت (صفحة تجهيز المتاجر) */
+.svc-top-title{
+  text-align:center;margin:0 auto clamp(22px,3vw,34px);
+  font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);font-weight:900;
+  color:#fff;line-height:1.35;padding-inline:16px;
+}
+.svc-top-title[hidden]{display:none}

@@ -300,5 +300,5 @@ footer.site-footer.sec-dark{margin-top:0}
 .site-footer.sec-dark :is(p,a,li,span,small,div){color:#D6C8F5}
 .site-footer.sec-dark a:hover{color:#fff}
 .site-footer.sec-dark svg{color:#C9A6FF}
-.site-footer.sec-dark .footer-brand > img{filter:brightness(0) invert(1)}
 .site-footer.sec-dark *{border-color:rgba(255,255,255,.14)}
+.site-footer.sec-dark .footer-brand > img{filter:brightness(0) invert(1)}

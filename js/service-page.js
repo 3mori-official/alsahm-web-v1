@@ -104,8 +104,9 @@
       reelWrap.hidden = false;
 
       var rEye = el('svcReelEyebrow'); if (rEye) { rEye.textContent = svc.reel.eyebrow || ''; rEye.hidden = !svc.reel.eyebrow; }
-      var rH = el('svcReelHeading'); if (rH) rH.textContent = svc.reel.heading || '';
-      var rD = el('svcReelDesc'); if (rD) rD.textContent = svc.reel.desc || '';
+      var rH = el('svcReelHeading'); if (rH) { rH.textContent = svc.reel.heading || ''; rH.hidden = !svc.reel.heading; }
+      var rD = el('svcReelDesc'); if (rD) { rD.textContent = svc.reel.desc || ''; rD.hidden = !svc.reel.desc; }
+      var topT = el('svcTopTitle'); if (topT && svc.reel.topTitle) { topT.textContent = svc.reel.topTitle; topT.hidden = false; }
       var rList = el('svcReelList');
       if (rList) {
         rList.innerHTML = (svc.reel.bullets || []).map(function (item) {
