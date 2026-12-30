@@ -288,9 +288,9 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 
 .svc-reel{
   display:grid;
-  grid-template-columns:auto auto;
-  justify-content:center;
-  gap:clamp(20px,2.6vw,36px);
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  gap:clamp(20px,2.6vw,32px);
   align-items:center;
   max-width:1040px;width:100%;margin-inline:auto;
   padding:clamp(22px,2.8vw,36px);
@@ -301,7 +301,7 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px);
 }
-.svc-reel__info{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:start;max-width:520px;width:100%;}
+.svc-reel__info{display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:start;max-width:900px;width:100%;}
 .svc-reel__eye{
   display:inline-flex;align-items:center;gap:8px;
   padding:5px 13px;border-radius:999px;
@@ -318,7 +318,8 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
   margin:0;color:#DDD1F8;font-size:15px;line-height:1.9;max-width:56ch;
 }
 .svc-reel__list{
-  list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;width:100%;
+  list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px 24px;width:100%;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
 }
 .svc-reel__list li{
   display:flex;align-items:center;gap:10px;
@@ -331,26 +332,28 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 }
 .svc-reel__tick svg{width:13px;height:13px}
 .svc-reel__ctas{
-  display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;
+  display:flex;flex-wrap:wrap;justify-content:center;align-self:center;gap:10px;margin-top:8px;
 }
 
-/* قالب الهاتف — إطار آيفون واقعي */
+/* شاشة الفيديو بالعرض (16:9) — بتتظبط مع كل المقاسات */
 .svc-reel__media{
+  order:-1;width:100%;max-width:900px;
   display:flex;flex-direction:column;align-items:center;gap:14px;
 }
 .svc-phone{
-  position:relative;
-  width:292px;max-width:100%;
-  aspect-ratio:675/1382;
-  filter:drop-shadow(0 28px 46px rgba(0,0,0,.62));
+  width:100%;
+  padding:clamp(5px,1.1vw,11px);
+  border-radius:clamp(14px,2.6vw,30px);
+  background:#0B0910;
+  border:1px solid #4A4458;
+  filter:drop-shadow(0 28px 46px rgba(0,0,0,.55));
 }
 .svc-phone__screen{
-  position:absolute;
-  top:2.1%;bottom:2.1%;left:4.9%;right:4.9%;
-  border-radius:11% / 5.4%;
+  position:relative;
+  width:100%;aspect-ratio:16/9;
+  border-radius:clamp(9px,1.8vw,20px);
   overflow:hidden;
   background:#000;
-  z-index:1;
 }
 .svc-phone__screen iframe{
   position:absolute;
@@ -376,7 +379,7 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 }
 .svc-reel__cover-shade{
   position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 50%,rgba(20,5,43,.18) 0%,rgba(20,5,43,.46) 100%);
+  background:radial-gradient(circle at 50% 50%,rgba(20,5,43,.12) 0%,rgba(20,5,43,0) 45%);
   pointer-events:none;
 }
 .svc-reel__play{
@@ -523,14 +526,6 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 .stp-tbl .c-txt{font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .stp-tbl .c-price{font-size:16px;font-weight:900;color:var(--brand-2);background:var(--soft)}
 .stp-tbl .c-price.is-hot{background:var(--brand-tint)}
-.svc-phone__frame{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  display:block;object-fit:fill;
-  pointer-events:none;
-  z-index:3;
-  user-select:none;
-}
 .svc-reel__fallback{
   display:inline-flex;align-items:center;gap:7px;
   color:#D9CCFA;font-size:12.5px;font-weight:600;text-decoration:none;
@@ -540,16 +535,15 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 .svc-reel__fallback:hover{color:#24E8E6}
 
 @media (max-width:920px){
-  .svc-reel{
-    grid-template-columns:minmax(0,1fr);
-    justify-items:center;text-align:center;
-  }
+  .svc-reel{text-align:center}
   .svc-reel__info{align-items:center;text-align:center}
   .svc-reel__list{max-width:440px;text-align:start}
   .svc-reel__ctas{justify-content:center}
 }
-@media (max-width:400px){
-  .svc-phone{width:262px}
+@media (max-width:560px){
+  .svc-reel{padding:12px}
+  .svc-reel__play{width:52px;height:52px;box-shadow:0 12px 24px -10px rgba(0,0,0,.65),0 0 0 7px rgba(255,255,255,.22)}
+  .svc-reel__play svg{width:22px;height:22px}
 }
 
 /* ===== جدول المقارنة بنفسجي ===== */
@@ -585,8 +579,8 @@ html[dir="ltr"] .svc-other:hover .svc-other__ar{transform:translateX(3px)}
 .stp-tbl .c-price{color:#fff;background:rgba(255,255,255,.08)}
 .stp-tbl .c-price.is-hot{color:#fff;background:rgba(127,3,252,.4)}
 
-/* شيل المساحة البنفسجي اللي تحت الكارت في صفحة تجهيز المتاجر */
-.phe.phe--purple{padding-bottom:0}
+/* مسافة تحت الكارت عشان البوردر كله يبان */
+.phe.phe--purple{padding-bottom:clamp(28px,4vw,56px)}
 
 /* العنوان فوق الكارت (صفحة تجهيز المتاجر) */
 .svc-top-title{
