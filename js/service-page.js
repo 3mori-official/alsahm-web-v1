@@ -45,7 +45,7 @@
   }
 
   function render(svc) {
-    document.title = 'السهم سوفت';
+    document.title = svc.id === 'store-setup' ? 'تجهيز متجر الكتروني - السهم سوفت' : 'السهم سوفت';
 
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', svc.summary);
@@ -94,7 +94,7 @@
 
     var wa = el('svcWa');
     if (wa) {
-      wa.setAttribute('href', 'https://wa.me/966554635042?text=' + encodeURIComponent('السلام عليكم، عايز أعرف أكتر عن خدمة: ' + svc.title));
+      wa.setAttribute('href', 'https://wa.me/' + (svc.id === 'store-setup' ? '966582729977' : '966554635042') + '?text=' + encodeURIComponent('السلام عليكم، عايز أعرف أكتر عن خدمة: ' + svc.title));
     }
 
     var hero = el('svcHero');
@@ -116,7 +116,7 @@
 
       var rWa = el('svcReelWa');
       if (rWa) {
-        rWa.setAttribute('href', 'https://wa.me/966554635042?text=' + encodeURIComponent('السلام عليكم، عايز أعرف أكتر عن خدمة: ' + svc.title));
+        rWa.setAttribute('href', 'https://wa.me/' + (svc.id === 'store-setup' ? '966582729977' : '966554635042') + '?text=' + encodeURIComponent('السلام عليكم، عايز أعرف أكتر عن خدمة: ' + svc.title));
       }
       var rFb = el('svcReelFb');
       if (rFb) rFb.setAttribute('href', svc.reel.url);
