@@ -40,6 +40,10 @@
   /* ----------------------------------------------------------------------
      3) الميجا منيو
      ---------------------------------------------------------------------- */
+  /* المؤشر ممكن يكون واقف فوق زر المنيو وقت تحميل الصفحة (بعد كليك على لينك مثلاً)،
+     فبنمنع القائمة إنها تتفتح لوحدها لحد ما المستخدم يحرّك المؤشر بنفسه. */
+  var menuArmedAt = Date.now() + 450;
+
   var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-menu-trigger]"));
   var panels = {};
   var openKey = null;
@@ -96,6 +100,7 @@
     var item = t.closest(".nav-item") || t;
 
     t.addEventListener("click", function (e) {
+      if (t.tagName === "A" && t.getAttribute("href")) return; /* زر المنتجات بينقل لصفحة المنتجات */
       e.preventDefault();
       if (t.getAttribute("aria-expanded") === "true" && openKey === key) closeAll();
       else openMenu(key);
@@ -103,8 +108,14 @@
 
     item.addEventListener("pointerenter", function (e) {
       if (e.pointerType === "touch") return;
+      if (Date.now() < menuArmedAt) return; /* القائمة ما تتفتحش لوحدها لحظة تحميل الصفحة */
       if (mq.matches) openMenu(key);
     });
+    item.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      if (Date.now() < menuArmedAt) return;
+      if (mq.matches && openKey !== key) openMenu(key);
+    }, { once: true });
     item.addEventListener("pointerleave", function (e) {
       if (e.pointerType === "touch") return;
       scheduleClose();

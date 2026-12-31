@@ -1,6 +1,6 @@
 /* ==========================================================================
    السهم سوفت — صفحات المنتجات (product-lite.css)
-   تُحمَّل بعد site.css في products.html و pos-lite.html فقط.
+   تُحمَّل بعد site.css في صفحات المنتجات فقط.
    مفيش إعادة تعريف لأي مكوّن قائم: كل الكلاسات هنا ببادئة pl- وتستخدم نفس
    التوكنز (نفس الألوان والخط وأنصاف الأقطار) عشان الصفحة تبان من نفس الموقع.
    ========================================================================== */
@@ -181,3 +181,51 @@ a.pl-feat:hover{border-color:var(--brand-soft);box-shadow:var(--sh-2);transform:
 .pl-card--lead{border-color:var(--brand-soft);box-shadow:var(--sh-2)}
 .pl-card--lead .pl-card__t{font-size:1.2rem}
 .pl-card__more{margin-top:auto}
+
+.pl-card[id]{scroll-margin-top:110px}
+
+/* الكارت القائد: عمودين على الشاشات الكبيرة عشان الجريد يتقفل من غير خلايا فاضية */
+@media (min-width:1025px){
+  .pl-card--lead{grid-column:span 2;flex-direction:row;align-items:stretch}
+  .pl-card--lead .pl-card__media{width:46%;flex:none;aspect-ratio:auto;min-height:100%;border-bottom:0;border-inline-end:1px solid var(--line-2)}
+  .pl-card--lead .pl-card__body{width:54%;justify-content:center;gap:10px}
+  .pl-card--lead .pl-card__media img{object-fit:contain;background:#12071F}
+}
+
+
+/* جريد المنتجات على هيئة بطاقات الباقات في صفحة الخدمة */
+.stp-grid--products{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stp-card--p{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.stp-card--p .stp-card__media{aspect-ratio:16/9;overflow:hidden;background:#12071F;border-bottom:1px solid var(--line-2);flex:none}
+.stp-card--p .stp-card__media img{display:block;width:100%;height:100%;object-fit:cover}
+.stp-card--p .stp-card__body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1 1 auto;min-width:0}
+.stp-card--p .stp-card__badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:2px}
+.stp-card--p .stp-card__badges:empty{display:none}
+.stp-card--p .stp-card__t{margin:0;font-size:1.02rem;font-weight:800;line-height:1.5;color:var(--ink)}
+.stp-card--p .stp-card__d{margin:0;font-size:.92rem;line-height:1.75;color:var(--muted)}
+.stp-card--p .stp-cta{margin-top:auto;align-self:flex-start;padding-top:10px}
+.stp-card--p[id]{scroll-margin-top:110px}
+@media (max-width:1024px){.stp-grid--products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.stp-grid--products{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1025px){
+  .stp-card--p.stp-card--lead{grid-column:span 2;flex-direction:row;align-items:stretch}
+  .stp-card--p.stp-card--lead .stp-card__media{width:46%;aspect-ratio:auto;min-height:100%;border-bottom:0;border-inline-end:1px solid var(--line-2)}
+  .stp-card--p.stp-card--lead .stp-card__media img{object-fit:contain}
+  .stp-card--p.stp-card--lead .stp-card__body{width:54%;flex:1 1 auto;justify-content:center;padding:26px 28px;gap:10px}
+  .stp-card--p.stp-card--lead .stp-card__t{font-size:1.3rem;line-height:1.45}
+  .stp-card--p.stp-card--lead .stp-card__d{font-size:.98rem}
+}
+
+/* لوك-أب السهم جوه صورة الهيرو */
+.svc-lockup{position:absolute;z-index:2;top:clamp(10px,2vw,20px);inset-inline-start:clamp(10px,2vw,20px);
+  display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;
+  padding:7px 12px;box-shadow:0 14px 26px -16px rgba(0,0,0,.8)}
+.svc-lockup img{display:block;height:clamp(18px,2.2vw,26px);width:auto}
+.phe.phe--purple .svc-reel__list{gap:12px 28px}
+
+/* ملاحظة الفيديو المؤقتة جوه بانل الهيرو */
+.svc-reel__soon{
+  position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+  padding:0 18px;text-align:center;background:rgba(11,9,16,.72);color:#F4EEFF;
+  font-size:14px;font-weight:700;line-height:1.7;
+}

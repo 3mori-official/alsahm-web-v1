@@ -35,3 +35,34 @@
 
   facade.addEventListener('click', play);
 })();
+
+/* الفيديو جوه بانل الهيرو نفسه (صفحة المنتج): الكوفر بيتشال ويحل محله المشغّل */
+(function () {
+  'use strict';
+  var cover = document.querySelector('.svc-reel__cover[data-yt-inline]');
+  if (!cover) return;
+  var id = (cover.getAttribute('data-yt-inline') || '').trim();
+  var title = cover.getAttribute('data-yt-title') || 'فيديو المنتج';
+  var screen = cover.parentNode;
+  cover.addEventListener('click', function () {
+    if (!id || id.indexOf('REPLACE_ME') === 0) {
+      var note = document.createElement('span');
+      note.className = 'svc-reel__soon';
+      note.textContent = 'الفيديو هيتحط هنا — ابعتلنا معرّف يوتيوب';
+      cover.parentNode.appendChild(note);
+      cover.setAttribute('aria-hidden', 'true');
+      cover.style.pointerEvents = 'none';
+      cover.style.opacity = '0';
+      return;
+    }
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    frame.title = title;
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.setAttribute('frameborder', '0');
+    screen.appendChild(frame);
+    cover.classList.add('is-hidden');
+  });
+})();
