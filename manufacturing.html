@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar-SA" dir="rtl">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>نظام إدارة التصنيع - السهم سوفت</title>
+ <meta name="description" content="المنتج النهائي بيتحسب من مكوناته، وأمر الإنتاج بيخصم المواد الخام ويضيف الجاهز للمخزن. تعرف تكلفة كل دفعة، والهالك، والمرحلة اللي وقّفت الشغل.">
+
+ <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/favicon.png?v=2">
+ <script>try{if(localStorage.getItem("alsahm-lang")==="en"||/[?&]lang=en/.test(location.search)){var _h=document.documentElement;_h.setAttribute("lang","en");_h.setAttribute("dir","ltr");_h.classList.add("lang-en")}}catch(e){}</script>
+ <link rel="stylesheet" href="css/fonts.css">
+ <link rel="preload" href="assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/fonts/thmanyahsans-Black.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="css/output.css">
+ <link rel="stylesheet" href="css/theme.css">
+ <link rel="stylesheet" href="css/pages.css">
+ <link rel="stylesheet" href="css/site.css?v=5">
+ <link rel="stylesheet" href="css/product-lite.css?v=1">
+ <script src="js/main.js" defer></script>
+ <script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="js/chat.js";s.async=true;document.body.appendChild(s);},{once:true});</script>
+ <script src="js/i18n.js" defer></script>
+ <script src="js/product-lite.js?v=1" defer></script>
+</head>
+<body class="bg-white text-body">
+ <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">تخطَّ إلى المحتوى</a>
+ <header id="siteHeader" class="site-header">
+ <!-- <div class="legacy-top">
+ <div class="wrap legacy-top__in">
+ <div class="legacy-top__grp">
+ <a href="tel:+966554635042" dir="ltr"><span class="muted">المبيعات:</span> <span class="strong">+966 55 463 5042</span></a>
+ <span class="legacy-top__sep" aria-hidden="true"></span>
+ <a href="https://wa.me/966554635042" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.4.9 1.6 1 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg>دعم فني على واتساب</a>
+ </div>
+ <div class="legacy-top__grp">
+ <span class="muted loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>الطائف · السعودية</span>
+ <span class="legacy-top__sep" aria-hidden="true"></span>
+ <a href="e-invoicing.html">دليل الفاتورة الإلكترونية</a>
+ </div>
+ </div>
+ </div> -->
+<div class="navbar" id="navBar">
+ <div class="wrap navbar__in">
+ <a class="brand" href="index.html" aria-label="السهم سوفت — الرئيسية">
+ <img src="assets/logo.png" width="260" height="67" alt="السهم سوفت" fetchpriority="high">
+ </a>
+ <nav class="desktop-menu" aria-label="التنقل الرئيسي"><div class="nav-item"><button class="nav-item__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-products" data-menu-trigger="products" aria-current="page">المنتجات<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega mega--slim" id="menu-products" data-menu-panel="products" data-open="false" aria-hidden="true" aria-label="المنتجات"><div class="mega__main"><p class="mega__label">المنتجات</p><div class="mega__list"><a class="mrow" href="pos-lite.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><span class="mrow__txt"><span class="mrow__t">نظام نقاط البيع المبسط</span><span class="mrow__d">كاشير خفيف على جهاز واحد، جاهز من أول يوم</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a></div><div class="mega__foot"><a href="products.html">كل المنتجات</a></div></div></div></div><div class="nav-item"><button class="nav-item__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-accountants" data-menu-trigger="accountants">مزايا للمحاسبين<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="menu-accountants" data-menu-panel="accountants" data-open="false" aria-hidden="true" aria-label="مزايا للمحاسبين"><div class="mega__grid"><div class="mega__main"><div class="mega__cols"><div class="mega__col"><p class="mega__label">مزايا للمحاسبين</p><div class="mega__list"><a class="mrow" href="partners.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6.5a3 3 0 0 1 0 5.8M18 20a5.5 5.5 0 0 0-2-4.2"/></svg></span><span class="mrow__txt"><span class="mrow__t">للمحاسبين</span><span class="mrow__d">دفاتر عميلك وتقاريره في دقيقة</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="accounting.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6c-2-1.5-4-2-7-2v14c3 0 5 .5 7 2 2-1.5 4-2 7-2V4c-3 0-5 .5-7 2Z"/><path d="M12 6v14"/></svg></span><span class="mrow__txt"><span class="mrow__t">دليل الحسابات والقيود</span><span class="mrow__d">قيود يومية وقوائم مالية</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="accounting.html#tax"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 3h9l3 3v15l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mrow__txt"><span class="mrow__t">الإقرارات الضريبية</span><span class="mrow__d">ضريبة القيمة المضافة جاهزة</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="partners.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span class="mrow__txt"><span class="mrow__t">تصدير للمراجعة</span><span class="mrow__d">ملفات جاهزة لمراجع الحسابات</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a></div></div><div class="mega__col"><p class="mega__label">الشركاء والدعم</p><div class="mega__list"><a class="mrow" href="partners.html#firms"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6.5a3 3 0 0 1 0 5.8M18 20a5.5 5.5 0 0 0-2-4.2"/></svg></span><span class="mrow__txt"><span class="mrow__t">الشركاء من مكاتب المحاسبة</span><span class="mrow__d">عمولة إحالة معلنة وخصم لعملائك</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="partners.html#firms"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mrow__txt"><span class="mrow__t">دعم فني من فريقنا</span><span class="mrow__d">نحن من يتابع عملاءك</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="faq.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg></span><span class="mrow__txt"><span class="mrow__t">أسئلة المحاسبين</span><span class="mrow__d">الترخيص والنسخ الاحتياطي والترقية</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a></div></div></div><div class="mega__foot"><p>برنامج شركاء بعمولة معلنة، وخصم لعملاء المكتب.</p><a href="partners.html">برنامج الشركاء</a></div></div><aside class="mega__side"><h3>شغل المحاسب أسرع</h3><p>دفاتر عميلك وتقاريره في دقيقة، وتصدير جاهز للمراجعة، دون أن تنقل أرقام بإيدك.</p><a class="sidecard" href="partners.html"><span class="sidecard__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6.5a3 3 0 0 1 0 5.8M18 20a5.5 5.5 0 0 0-2-4.2"/></svg></span><span><b>برنامج الشركاء</b><small>عمولة إحالة وخصم لعملائك</small></span></a><a class="sidecard" href="accounting.html#tax"><span class="sidecard__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 3h9l3 3v15l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><b>الإقرارات الضريبية</b><small>ضريبة القيمة المضافة جاهزة</small></span></a><a class="sidecard sidecard--solid" href="contact.html"><span class="sidecard__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span><b>كلّم فريق الشركاء</b><small>رد على واتساب في وقت العمل</small></span></a></aside></div></div></div><div class="nav-item"><button class="nav-item__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-learn" data-menu-trigger="learn">الموارد<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mega" id="menu-learn" data-menu-panel="learn" data-open="false" aria-hidden="true" aria-label="الموارد"><div class="mega__grid"><div class="mega__main"><div class="mega__cols"><div class="mega__col"><p class="mega__label">تعلّم</p><div class="mega__list"><a class="mrow" href="e-invoicing.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 3h9l3 3v15l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="mrow__txt"><span class="mrow__t">دليل الفاتورة الإلكترونية</span><span class="mrow__d">المرحلتان وشروط الهيئة</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="faq.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg></span><span class="mrow__txt"><span class="mrow__t">الأسئلة الشائعة</span><span class="mrow__d">16 سؤال قبل الشراء</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="compare.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M15.5 9h3"/></svg></span><span class="mrow__txt"><span class="mrow__t">مقارنة الأنظمة</span><span class="mrow__d">ما الفرق بين الباقات</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a></div></div><div class="mega__col"><p class="mega__label">الشركة والدعم</p><div class="mega__list"><a class="mrow" href="about.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6.5a3 3 0 0 1 0 5.8M18 20a5.5 5.5 0 0 0-2-4.2"/></svg></span><span class="mrow__txt"><span class="mrow__t">عن السهم سوفت</span><span class="mrow__d">شركة من الطائف من 2014</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="#sectors"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z"/><path d="M3 9l2-5h14l2 5M9 20v-5h6v5"/></svg></span><span class="mrow__txt"><span class="mrow__t">القطاعات التي نخدمها</span><span class="mrow__d">9 قطاعات في المملكة</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="partners.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mrow__txt"><span class="mrow__t">برنامج الشركاء</span><span class="mrow__d">للمحاسبين ومكاتب المراجعة</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="contact.html"><span class="mrow__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="mrow__txt"><span class="mrow__t">تواصل معنا</span><span class="mrow__d">نموذج طلب نسخة تجريبية</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a><a class="mrow" href="https://wa.me/966554635042"><span class="mrow__ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.4.9 1.6 1 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg></span><span class="mrow__txt"><span class="mrow__t">واتساب الدعم الفني</span><span class="mrow__d">رد على واتساب في وقت العمل</span></span><svg class="mrow__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a></div></div></div><div class="mega__foot"><p>دليل الفاتورة، مقارنة صريحة، وإجابات الأسئلة المتكررة.</p><a href="faq.html">الأسئلة الشائعة</a></div></div><aside class="mega__side"><h3>قبل ما تشتري</h3><p>اعرف تحديدًا ما تحصل عليه، وما الفرق بيننا وبين أنظمة الاشتراك الشهري.</p><a class="sidecard" href="compare.html"><span class="sidecard__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M15.5 9h3"/></svg></span><span><b>مقارنة صريحة</b><small>السهم سوفت مقابل أنظمة الاشتراك</small></span></a><a class="sidecard" href="e-invoicing.html"><span class="sidecard__ico"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 3h9l3 3v15l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><b>دليل الفاتورة الإلكترونية</b><small>المرحلة الأولى والثانية</small></span></a><a class="sidecard sidecard--solid" href="https://wa.me/966554635042"><span class="sidecard__ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.4.9 1.6 1 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg></span><span><b>اسأل على واتساب</b><small>رد في وقت العمل</small></span></a></aside></div></div></div><div class="nav-item"><a class="nav-item__btn" href="pricing.html" data-nav="pricing">الأسعار</a></div></nav>
+ <div class="navbar__actions">
+ <button id="langToggle" type="button" class="lang-toggle" lang="en" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg><span class="lang-toggle__label">EN</span></button>
+ <a href="tel:+966554635042" class="btn btn-outline btn-sm navbar__cta">اتصل بنا</a>
+ <a href="https://wa.me/966554635042" target="_blank" rel="noopener" class="btn btn-sm navbar__cta navbar__wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.6 19.6L3 21Z"/><path d="M9 9.5c.3 1.8 1.9 3.6 4.2 4.6l1.3-1.1c.2-.2.6-.2.8 0l1.4 1c.3.2.3.7 0 1-.6.6-1.4 1-2.2.9-2.8-.3-5.9-3.1-6.5-6-.1-.8.2-1.6.8-2.2.3-.3.8-.3 1 0l1 1.4c.2.2.2.6 0 .8L9 9.5Z" fill="currentColor" stroke="none"/></svg>واتساب</a>
+ <button id="menuOpen" type="button" class="hamburger" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+ </div>
+ </div>
+</header>
+
+ <!-- قائمة الموبايل -->
+<div id="mobileScrim" class="mnav-scrim" data-open="false"></div>
+<aside id="mobileNav" class="mnav-panel" data-open="false" aria-hidden="true" aria-label="قائمة التنقل">
+<div class="mnav-head">
+ <a class="brand" href="index.html" aria-label="السهم سوفت — الرئيسية"><img src="assets/logo.png" width="260" height="67" alt="السهم سوفت"></a>
+ <button id="menuClose" type="button" class="mnav-close" aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ </div>
+ <div class="mnav-body">
+ <button type="button" class="mnav-acc-btn" data-acc aria-expanded="false" aria-controls="m-products" aria-current="page">المنتجات<svg class="acc-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="m-products" class="mnav-sub" style="display:none"><a href="pos-lite.html" class="mnav-link"><span class="mnav-link-title">نظام نقاط البيع المبسط</span><span class="mnav-link-desc">كاشير خفيف على جهاز واحد</span></a><a href="products.html" class="mnav-link"><span class="mnav-link-title">كل المنتجات</span><span class="mnav-link-desc">شوف كل أنظمة السهم</span></a></div>
+ <button type="button" class="mnav-acc-btn" data-acc aria-expanded="false" aria-controls="m-accountants">مزايا للمحاسبين<svg class="acc-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="m-accountants" class="mnav-sub" style="display:none"><p class="mnav-group">مزايا للمحاسبين</p><a href="partners.html" class="mnav-link"><span class="mnav-link-title">للمحاسبين</span><span class="mnav-link-desc">دفاتر عميلك وتقاريره في دقيقة</span></a><a href="accounting.html" class="mnav-link"><span class="mnav-link-title">دليل الحسابات والقيود</span><span class="mnav-link-desc">قيود يومية وقوائم مالية</span></a><a href="accounting.html#tax" class="mnav-link"><span class="mnav-link-title">الإقرارات الضريبية</span><span class="mnav-link-desc">ضريبة القيمة المضافة جاهزة</span></a><a href="partners.html" class="mnav-link"><span class="mnav-link-title">تصدير للمراجعة</span><span class="mnav-link-desc">ملفات جاهزة لمراجع الحسابات</span></a><p class="mnav-group">الشركاء والدعم</p><a href="partners.html#firms" class="mnav-link"><span class="mnav-link-title">الشركاء من مكاتب المحاسبة</span><span class="mnav-link-desc">عمولة إحالة معلنة وخصم لعملائك</span></a><a href="partners.html#firms" class="mnav-link"><span class="mnav-link-title">دعم فني من فريقنا</span><span class="mnav-link-desc">نحن من يتابع عملاءك</span></a><a href="faq.html" class="mnav-link"><span class="mnav-link-title">أسئلة المحاسبين</span><span class="mnav-link-desc">الترخيص والنسخ الاحتياطي والترقية</span></a></div><button type="button" class="mnav-acc-btn" data-acc aria-expanded="false" aria-controls="m-learn">الموارد<svg class="acc-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="m-learn" class="mnav-sub" style="display:none"><p class="mnav-group">تعلّم</p><a href="e-invoicing.html" class="mnav-link"><span class="mnav-link-title">دليل الفاتورة الإلكترونية</span><span class="mnav-link-desc">المرحلتان وشروط الهيئة</span></a><a href="faq.html" class="mnav-link"><span class="mnav-link-title">الأسئلة الشائعة</span><span class="mnav-link-desc">16 سؤال قبل الشراء</span></a><a href="compare.html" class="mnav-link"><span class="mnav-link-title">مقارنة الأنظمة</span><span class="mnav-link-desc">ما الفرق بين الباقات</span></a><p class="mnav-group">الشركة والدعم</p><a href="about.html" class="mnav-link"><span class="mnav-link-title">عن السهم سوفت</span><span class="mnav-link-desc">شركة من الطائف من 2014</span></a><a href="index.html#sectors" class="mnav-link"><span class="mnav-link-title">القطاعات التي نخدمها</span><span class="mnav-link-desc">9 قطاعات في المملكة</span></a><a href="partners.html" class="mnav-link"><span class="mnav-link-title">برنامج الشركاء</span><span class="mnav-link-desc">للمحاسبين ومكاتب المراجعة</span></a><a href="contact.html" class="mnav-link"><span class="mnav-link-title">تواصل معنا</span><span class="mnav-link-desc">نموذج طلب نسخة تجريبية</span></a><a href="https://wa.me/966554635042" class="mnav-link"><span class="mnav-link-title">واتساب الدعم الفني</span><span class="mnav-link-desc">رد على واتساب في وقت العمل</span></a></div>
+ <a href="pricing.html" class="mnav-acc-btn">الأسعار</a>
+ <a href="contact.html" class="mnav-acc-btn">اطلب نسخة تجريبية</a>
+ </div>
+ <div class="mnav-foot">
+ <a href="contact.html" class="btn btn-primary">اطلب نسخة تجريبية</a>
+ <a href="https://wa.me/966554635042" target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.4.9 1.6 1 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg> واتساب: <span dir="ltr">0554 635 042</span></a>
+ </div>
+</aside>
+
+
+ <main id="main">
+ <section class="phe">
+  <div class="wrap">
+   <nav class="pg-crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a> <span class="pg-crumb__sep" aria-hidden="true">/</span> <a href="products.html">المنتجات</a> <span class="pg-crumb__sep" aria-hidden="true">/</span> <span aria-current="page">نظام إدارة التصنيع</span></nav>
+   <div class="phe__grid pl-hero">
+    <div class="phe__main">
+     <span class="eyebrow">للمصانع وورش الإنتاج</span>
+     <h1 class="phe__h1">نظام إدارة التصنيع</h1>
+     <p class="phe__lede">المنتج النهائي بيتحسب من مكوناته، وأمر الإنتاج بيخصم المواد الخام ويضيف الجاهز للمخزن. تعرف تكلفة كل دفعة، والهالك، والمرحلة اللي وقّفت الشغل.</p>
+     <div class="phe__ctas">
+      <a href="contact.html?package=manufacturing" class="btn btn-primary">اطلب نسخة تجريبية</a>
+      <a href="#video" class="btn btn-ghost-light">شاهد الفيديو</a>
+     </div>
+     <ul class="phe__chips">
+      <li>وصفة وتركيبة</li>
+      <li>أوامر إنتاج</li>
+      <li>تكلفة الدفعة</li>
+      <li>هالك ومراحل</li>
+     </ul>
+    </div>
+    <div class="pl-media">
+     <!-- ==================================================================
+          فيديو المنتج: بدّل معرّف يوتيوب هنا (11 حرف في data-yt).
+          نفس المعرّف بيتقرا في js/product-lite.js ومحتاجش تعدّل غيره.
+          ================================================================== -->
+     <figure class="pl-video" id="video" data-yt="REPLACE_ME_manufacturing" data-yt-title="فيديو نظام إدارة التصنيع">
+      <button type="button" class="video-facade" aria-label="تشغيل فيديو نظام إدارة التصنيع">
+       <img class="video-facade__poster" src="assets/products/manufacturing-cover.jpg" width="1600" height="900" alt="نظام إدارة التصنيع — أمر إنتاج بمواد خام ومراحل وتكلفة دفعة" fetchpriority="high" decoding="async">
+       <span class="video-facade__veil"></span>
+       <span class="video-facade__play"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+      </button>
+      <span class="pl-video__tag" aria-hidden="true"><i></i>فيديو المنتج</span>
+     </figure>
+     <p class="pl-video-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>دقيقتين على أمر إنتاج — المواد والمراحل والتكلفة.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap">
+  <div class="phead">
+   <span class="eyebrow">بيشتغل إيه</span>
+   <h2 class="h-section mt-4">المواد الخام والمنتج النهائي</h2>
+   <p class="pg-lead">من صرف المواد لأمر الإنتاج لحد ما الدفعة تدخل المخزن بتكلفتها.</p>
+  </div>
+  <div class="pg-cards">
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>وصفة وتركيبة</h3><p>كل منتج بمكوناته وكمياته، والتكلفة بتتحسب من أسعار المواد وقت الإنتاج.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V9l6 4v8H3Z"/><path d="M7 21v-4M12 21v-4M17 21v-4"/></svg>أوامر إنتاج</h3><p>أمر إنتاج بكمية وميعاد، يخصم المواد الخام ويضيف الجاهز للمخزن.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>مراحل التشغيل</h3><p>قص وتجميع وتغليف — كل مرحلة بحالتها، وتشوف الأمر واصل فين.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 11v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>تكلفة الدفعة</h3><p>تكلفة المواد والعمالة والمصاريف على الدفعة، وتكلفة الوحدة تطلع لوحدها.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>مواد خام وهالك</h3><p>رصيد المواد الخام وحد أدنى، والهالك بيتسجل على الأمر بسبب واضح.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>مطابقة الجودة</h3><p>تسجل نتيجة الفحص لكل دفعة، والدفعة اللي ما عدّتش بتفضل موقوفة.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3.2 3.2 0 0 1 0 6.2M17.5 14.2A5.5 5.5 0 0 1 21 19.5"/></svg>مستخدمين وورش</h3><p>كل مرحلة أو ورشة بحسابها، وتقدر تعرف شغل كل ورشة في الشهر.</p></div>
+   <div class="pg-card"><h3 class="pg-card__t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>تقارير إنتاج</h3><p>الإنتاج في المدة، والمواد المستهلكة، وتكلفة كل منتج.</p></div>
+  </div>
+ </section>
+ <section class="bg-surface">
+  <div class="wrap">
+   <div class="phead">
+    <span class="eyebrow">لمين مناسب</span>
+    <h2 class="h-section mt-4">مصنع ولا ورشة؟</h2>
+    <p class="pg-lead">النظام بيشتغل على الاتنين، والفرق في عدد المراحل وحجم الدفعة.</p>
+   </div>
+   <div class="pl-suits">
+   <div class="pl-suit"><b>مصنع أغذية</b><span>وصفات بكميات دقيقة وتكلفة مواد بتتغير كل أسبوع.</span></div>
+   <div class="pl-suit"><b>ورشة أثاث</b><span>منتج بمكونات وأخشاب، وأمر إنتاج لكل طلب.</span></div>
+   <div class="pl-suit"><b>مصنع صغير لمواد بناء</b><span>إنتاج بكميات كبيرة، وتكلفة الوحدة هي المهمة.</span></div>
+   <div class="pl-suit"><b>ورشة تعبئة وتغليف</b><span>مواد خام بتتحول لمنتج نهائي بمراحل واضحة.</span></div>
+   <div class="pl-suit"><b>مصنع مستحضرات</b><span>دفعات بلوط وتواريخ، ومطابقة جودة لكل دفعة.</span></div>
+   <div class="pl-suit"><b>ورشة تصنيع لحساب الغير</b><span>أوامر إنتاج لعميل معين، وتكلفة لكل أمر.</span></div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap">
+  <div class="phead">
+   <span class="eyebrow">إيه اللي جوه</span>
+   <h2 class="h-section mt-4">إيه اللي جوه النظام</h2>
+   <p class="pg-lead">التصنيع من الوصفة للمخزن، وكل شاشاته.</p>
+  </div>
+  <div class="pl-inside">
+   <div class="pg-card">
+    <div class="pl-inside__list">
+     <ul class="pg-list pg-list--check">
+      <li>وصفات ومكونات</li>
+      <li>أوامر إنتاج</li>
+      <li>مراحل التشغيل</li>
+      <li>تكلفة الدفعة</li>
+     </ul>
+     <ul class="pg-list pg-list--check">
+      <li>مواد خام وهالك</li>
+      <li>مطابقة جودة</li>
+      <li>حسابات الورش</li>
+      <li>تقارير إنتاج</li>
+     </ul>
+    </div>
+   </div>
+   <div class="pl-quote">
+    <p><b>اللي مش هتلاقيه هنا:</b> دليل حسابات وقيود، وفروع بصلاحيات، وربط الفاتورة الإلكترونية بالمنصة، والتخطيط المتقدم للطاقة الإنتاجية. دي شغل <a href="accounting.html">المحاسبة</a> و<a href="erp.html">الباقة الشاملة</a>.</p><p>ولو الإنتاج عندك بسيط ومحتاج مخزون بس، <a href="inventory-system.html">نظام المخزون</a> كفاية.</p>
+   </div>
+  </div>
+ </section>
+ <section class="wrap">
+  <div class="phead">
+   <span class="eyebrow">الفرق بينهم</span>
+   <h2 class="h-section mt-4">التصنيع ولا الباقة الشاملة؟</h2>
+   <p class="pg-lead">نظام التصنيع بيغطي الوصفات والأوامر. الباقة بتضيف المحاسبة والفروع.</p>
+  </div>
+  <div class="pg-tablewrap pl-cmp overflow-x-auto">
+   <table class="tbl">
+    <caption>مقارنة سريعة بين المنتجين</caption>
+    <thead>
+     <tr>
+      <th scope="col">الشغلانة</th>
+      <th scope="col" class="pl-cmp__hl c">نظام إدارة التصنيع</th>
+      <th scope="col" class="c">الباقة الشاملة ERP</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr><td>وصفة ومكونات لكل منتج</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>أوامر إنتاج وخصم مواد</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>مراحل تشغيل وحالتها</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>تكلفة الدفعة والوحدة</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>هالك ومطابقة جودة</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>تخطيط طاقة إنتاجية متقدم</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--no" aria-label="غير متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>دليل حسابات وقيود</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--no" aria-label="غير متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+     <tr><td>فروع وصلاحيات</td><td class="c pl-cmp__hl"><span class="pl-cmp__ico pl-cmp__ico--no" aria-label="غير متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></td><td class="c"><span class="pl-cmp__ico pl-cmp__ico--yes" aria-label="متاح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="pg-small mt-3">الترخيص يُدفع مرة واحدة، والتحديثات والدعم شاملين — <a href="pricing.html">قارن الباقات</a>.</p>
+ </section>
+ <section class="wrap">
+  <div class="phead">
+   <span class="eyebrow">إزاي تبدأ</span>
+   <h2 class="h-section mt-4">تلات خطوات وأول دفعة</h2>
+  </div>
+  <div class="pg-steps">
+   <div class="pg-step"><b>نحط المكونات والوصفات</b><span>كل منتج بمكوناته وكمياته، وتكلفته الحالية.</span></div>
+   <div class="pg-step"><b>نظبط المراحل والورش</b><span>المراحل اللي بيمر بيها المنتج، ومين مسؤول عن كل مرحلة.</span></div>
+   <div class="pg-step"><b>تشغل أول أمر إنتاج</b><span>أمر إنتاج بكمية، وخصم مواد، وتكلفة تطلع في آخر الأمر.</span></div>
+  </div>
+ </section>
+ <section class="bg-surface">
+  <div class="wrap">
+   <div class="faq-wrap">
+    <div class="phead phead--center">
+     <span class="eyebrow">أسئلة قبل ما تطلب</span>
+     <h2 class="h-section mt-4">أسئلة على نظام التصنيع</h2>
+    </div>
+    <div class="faq-list">
+     <div class="acc-item" data-open="true">
+      <button class="acc-trigger" aria-expanded="true">التكلفة بتتحسب إمتى؟<span class="acc-more">اعرف المزيد<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M4.2 6.2a.6.6 0 0 1 .8 0L7.5 8.7l2.5-2.5a.6.6 0 1 1 .8.8l-2.9 2.9a.6.6 0 0 1-.8 0L4.2 7a.6.6 0 0 1 0-.8Z"/></svg></span></button>
+      <div class="acc-body"><div><p class="acc-inner">بتتحسب على أمر الإنتاج من أسعار المواد وقت الصرف، وتقدر تعدّلها لو السعر اتغير.</p></div></div>
+     </div>
+     <div class="acc-item" data-open="false">
+      <button class="acc-trigger" aria-expanded="false">أقدر أسجل الهالك؟<span class="acc-more">اعرف المزيد<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M4.2 6.2a.6.6 0 0 1 .8 0L7.5 8.7l2.5-2.5a.6.6 0 1 1 .8.8l-2.9 2.9a.6.6 0 0 1-.8 0L4.2 7a.6.6 0 0 1 0-.8Z"/></svg></span></button>
+      <div class="acc-body"><div><p class="acc-inner">أيوه، الهالك بيتسجل على الأمر بسببه، وبيتحسب على تكلفة الدفعة.</p></div></div>
+     </div>
+     <div class="acc-item" data-open="false">
+      <button class="acc-trigger" aria-expanded="false">بيخصم المواد الخام لوحده؟<span class="acc-more">اعرف المزيد<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M4.2 6.2a.6.6 0 0 1 .8 0L7.5 8.7l2.5-2.5a.6.6 0 1 1 .8.8l-2.9 2.9a.6.6 0 0 1-.8 0L4.2 7a.6.6 0 0 1 0-.8Z"/></svg></span></button>
+      <div class="acc-body"><div><p class="acc-inner">أمر الإنتاج بيخصم المواد من المخزن ويضيف الجاهز لما تقفله، من غير قيود يدوية.</p></div></div>
+     </div>
+     <div class="acc-item" data-open="false">
+      <button class="acc-trigger" aria-expanded="false">بيشتغل مع المخزون؟<span class="acc-more">اعرف المزيد<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M4.2 6.2a.6.6 0 0 1 .8 0L7.5 8.7l2.5-2.5a.6.6 0 1 1 .8.8l-2.9 2.9a.6.6 0 0 1-.8 0L4.2 7a.6.6 0 0 1 0-.8Z"/></svg></span></button>
+      <div class="acc-body"><div><p class="acc-inner">أيوه، نفس المخزون ونفس الأصناف، والمواد الخام والمنتج النهائي في نفس الشجرة.</p></div></div>
+     </div>
+     <div class="acc-item" data-open="false">
+      <button class="acc-trigger" aria-expanded="false">ينفع لورشة صغيرة؟<span class="acc-more">اعرف المزيد<svg class="h-4 w-4 shrink-0 text-brand" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M4.2 6.2a.6.6 0 0 1 .8 0L7.5 8.7l2.5-2.5a.6.6 0 1 1 .8.8l-2.9 2.9a.6.6 0 0 1-.8 0L4.2 7a.6.6 0 0 1 0-.8Z"/></svg></span></button>
+      <div class="acc-body"><div><p class="acc-inner">أيوه، تقدر تبدأ بمرحلة واحدة وأمر إنتاج بسيط، وتزود مراحل لما الشغل يكبر.</p></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap">
+  <div class="pg-cta">
+   <h2>اعرف تكلفة منتجك الحقيقية</h2>
+   <p>اطلب نسخة تجريبية، ونحط وصفة منتج واحد ونحسب تكلفته معاك.</p>
+   <div class="pg-cta__btns">
+    <a href="contact.html?package=manufacturing" class="btn btn-white">اطلب نسخة تجريبية</a>
+    <a href="https://wa.me/966554635042" target="_blank" rel="noopener" class="btn btn-ghost-dark">كلّمنا على واتساب</a>
+   </div>
+  </div>
+ </section>
+</main>
+
+ <footer class="site-footer sec-dark">
+ <div class="wrap">
+ <div class="footer-grid">
+ <div class="footer-brand">
+ <img src="assets/logo.png" width="260" height="67" alt="السهم سوفت" loading="lazy" decoding="async">
+ <p class="footer-desc">برامج محاسبية وإدارية ونقاط بيع تدعم الفاتورة الإلكترونية للمرحلتين الأولى والثانية. في السوق السعودي منذ 2014 — ترخيص يُدفع مرة واحدة، وأجهزة وتركيب ودعم على واتساب.</p>
+ <div class="footer-contact">
+ <a href="https://wa.me/966554635042" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.4.9 1.6 1 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg><span dir="ltr">0554 635 042</span></a>
+ <a href="tel:+966557745652"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg><span dir="ltr">0557 745 652</span></a>
+ <a href="mailto:info@alsahmsoft.com"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@alsahmsoft.com</span></a>
+ <span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>الطائف — الشهداء الشمالية — شارع 25</span></span>
+ </div>
+ </div>
+ <div class="footer-col">
+ <h5>المنتجات <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h5>
+ <div class="footer-col__body">
+ <a href="pos.html">نقاط البيع (POS)</a>
+ <a href="inventory.html">المخزون والمستودعات</a>
+ <a href="accounting.html">المحاسبة والحسابات</a>
+ <a href="erp.html">الباقة الشاملة ERP</a>
+ <a href="e-invoicing.html">الفاتورة الإلكترونية</a>
+ </div>
+ </div>
+ <div class="footer-col">
+ <h5>الشركة <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h5>
+ <div class="footer-col__body">
+ <a href="about.html">عن السهم سوفت</a>
+ <a href="pricing.html">الأسعار</a>
+ <a href="compare.html">مقارنة الأنظمة</a>
+ <a href="index.html#sectors">القطاعات</a>
+ <a href="partners.html">برنامج الشركاء</a>
+ </div>
+ </div>
+ <div class="footer-col">
+ <h5>تواصل <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></h5>
+ <div class="footer-col__body">
+ <a href="faq.html">الأسئلة الشائعة</a>
+ <a href="help.html">مركز المساعدة</a>
+ <a href="trial.html">نسخة تجريبية وعرض</a>
+ <a href="contact.html">اتصل بنا</a>
+ <a href="e-invoicing.html">دليل الفاتورة الإلكترونية</a>
+ <a href="privacy.html">سياسة الخصوصية</a>
+ <a href="terms.html">الشروط والأحكام</a>
+ </div>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <p class="footer-legal">© <span data-year>2026</span> السهم سوفت — جميع الحقوق محفوظة. الوكيل الرئيسي: مؤسسة علم الويب لتقنية المعلومات.</p>
+ <div class="footer-links">
+ <a href="privacy.html">سياسة الخصوصية</a>
+ <a href="terms.html">الشروط والأحكام</a>
+ <a href="index.html#sectors">القطاعات</a>
+ <a href="help.html">مركز المساعدة</a>
+ </div>
+ </div>
+ </div>
+</footer>
+
+<div class="mobile-bar">
+ <a href="https://wa.me/966554635042" target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.9s-3.5-3.4-3.6-3.6c-.1-.2-.9-1.3-.9-2.4s.6-1.7.8-1.9c.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.9 1.4.9 1.6 1 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2Z"/></svg> واتساب</a>
+ <a href="contact.html" class="btn btn-primary">اطلب نسخة تجريبية</a>
+</div>
+<div class="mobile-bar-spacer" aria-hidden="true"></div>
+
+ <!-- ============ مساعد السهم سوفت (شات بدون أي API) ============ -->
+<div class="chatw" id="chatWidget" data-open="false" data-seen="false">
+ <div class="chatw-teaser" id="chatTeaser" data-show="false">
+ <button class="chatw-teaser-x" id="chatTeaserClose" type="button" aria-label="إغلاق الرسالة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ <div class="chatw-teaser-hd">
+ <span class="chatw-avatar"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg></span>
+ <div><b>مساعد السهم سوفت</b><small><i></i> متاح الآن</small></div>
+ </div>
+ <p>حياك الله، أسألني عن الباقات أو الفاتورة الإلكترونية أو التركيب.</p>
+ <button class="chatw-chip" type="button" data-chat-q="الباقات والأسعار">الباقات والأسعار</button>
+ <button class="chatw-chip" type="button" data-chat-q="الفاتورة الإلكترونية">الفاتورة الإلكترونية</button>
+ </div>
+ <button id="chatBtn" class="chatw-btn" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="مساعد السهم سوفت — افتح المحادثة">
+ <span class="chatw-dot" aria-hidden="true"></span>
+ <svg class="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>
+ <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+ </button>
+ <div class="chatw-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" aria-hidden="true">
+ <div class="chatw-head">
+ <span class="chatw-avatar"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg></span>
+ <div class="chatw-head-t">
+ <p class="chatw-title" id="chatTitle">مساعد السهم سوفت</p>
+ <p class="chatw-sub"><i aria-hidden="true"></i> ردود من محتوى الموقع</p>
+ </div>
+ <button id="chatClose" class="chatw-x" type="button" aria-label="إغلاق المحادثة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ </div>
+ <div class="chatw-log" id="chatLog" aria-live="polite" role="log" aria-label="محادثة مساعد السهم سوفت"></div>
+ <form class="chatw-form" id="chatForm" autocomplete="off">
+ <input id="chatInput" class="chatw-input" type="text" placeholder="اكتب سؤالك…" aria-label="اكتب سؤالك" maxlength="300">
+ <button class="chatw-send" type="submit" aria-label="إرسال">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 3.5 10.4a.6.6 0 0 0 0 1.1L9 13.6l2.1 5.5a.6.6 0 0 0 1.1 0L20 4Z"/><path d="m9 13.6 4.6-4.6"/></svg>
+ </button>
+ </form>
+ </div>
+</div>
+</body>
+</html>

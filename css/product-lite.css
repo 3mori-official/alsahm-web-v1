@@ -1,0 +1,183 @@
+/* ==========================================================================
+   السهم سوفت — صفحات المنتجات (product-lite.css)
+   تُحمَّل بعد site.css في products.html و pos-lite.html فقط.
+   مفيش إعادة تعريف لأي مكوّن قائم: كل الكلاسات هنا ببادئة pl- وتستخدم نفس
+   التوكنز (نفس الألوان والخط وأنصاف الأقطار) عشان الصفحة تبان من نفس الموقع.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) هيرو صفحة المنتج: الكلام + كوفر الفيديو
+   -------------------------------------------------------------------------- */
+.phe__grid.pl-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+@media (max-width:1024px){
+  .phe__grid.pl-hero{grid-template-columns:minmax(0,1fr)}
+}
+
+.pl-media{min-width:0}
+
+/* كوفر الفيديو: الغلاف + زر التشغيل، والفيديو مايتحمّلش غير لما تدوس */
+.pl-video{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;
+  border-radius:var(--r-xl);overflow:hidden;background:var(--ink);
+  border:1px solid var(--line);box-shadow:var(--sh-3);
+}
+.pl-video .video-facade__play{width:72px;height:72px}
+.pl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pl-video__tag{pointer-events:none;
+  position:absolute;inset-inline-start:14px;top:14px;z-index:3;
+  display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--ink);
+  font-size:12px;font-weight:700;line-height:1;backdrop-filter:blur(6px);
+}
+.pl-video__tag i{width:7px;height:7px;border-radius:50%;background:var(--brand);display:block}
+.pl-video-cap{
+  display:flex;align-items:center;gap:8px;justify-content:center;
+  margin:12px 0 0;font-size:var(--fs-small);color:var(--muted);line-height:1.7;text-align:center;
+}
+.pl-video-cap svg{width:15px;height:15px;flex:none;color:var(--brand)}
+@media (max-width:520px){
+  .pl-video .video-facade__play{width:58px;height:58px}
+  .pl-video__tag{pointer-events:none;inset-inline-start:10px;top:10px;height:26px;font-size:11px}
+}
+
+/* --------------------------------------------------------------------------
+   2) كروت المنتجات في صفحة المنتجات
+   -------------------------------------------------------------------------- */
+.pl-grid{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.pl-grid--more{margin-top:var(--gap)}
+@media (max-width:1024px){.pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pl-grid{grid-template-columns:minmax(0,1fr)}}
+
+.pl-card{
+  display:flex;flex-direction:column;min-width:0;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);
+  box-shadow:var(--sh-1);overflow:hidden;color:inherit;
+  transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+a.pl-card:hover,a.pl-card:focus-visible{
+  transform:translateY(-3px);border-color:var(--brand-soft);box-shadow:var(--sh-3);
+}
+.pl-card__media{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--soft-2);border-bottom:1px solid var(--line-2)}
+.pl-card__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+a.pl-card:hover .pl-card__media img{transform:scale(1.03)}
+.pl-card__body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1 1 auto;min-width:0}
+.pl-card__top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.pl-card__ico{
+  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;
+  border-radius:var(--r-sm);background:var(--brand-tint);border:1px solid var(--brand-soft);color:var(--brand);
+}
+.pl-card__ico svg{width:19px;height:19px}
+.pl-card__t{margin:0;font-size:1.02rem;font-weight:700;line-height:1.5;color:var(--ink)}
+.pl-card__d{margin:0;font-size:var(--fs-small);line-height:1.85;color:var(--body)}
+.pl-card__more{
+  margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:6px;
+  font-size:var(--fs-small);font-weight:700;color:var(--brand-2);
+}
+.pl-card__more svg{width:15px;height:15px;flex:none;transition:transform var(--t) var(--ease)}
+a.pl-card:hover .pl-card__more svg{transform:translateX(-3px)}
+html[dir=ltr] a.pl-card:hover .pl-card__more svg{transform:translateX(3px)}
+
+/* كارت المنتج الجديد: أول كارت وواخد عرض عمودين على الديسكتوب */
+@media (min-width:641px){
+  .pl-card--new{flex-direction:row;align-items:stretch}
+  .pl-card--new .pl-card__media{width:46%;flex:none;aspect-ratio:auto;min-height:100%;border-bottom:0;border-inline-end:1px solid var(--line-2)}
+  .pl-card--new .pl-card__body{width:54%;justify-content:center;gap:10px}
+}
+.pl-card--new{grid-column:span 2;border-color:var(--brand-soft);box-shadow:var(--sh-2)}
+.pl-card--new .pl-card__body{padding:20px 22px 22px}
+.pl-card--new .pl-card__t{font-size:1.2rem}
+.pl-badge{
+  display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-pill);
+  background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;
+}
+.pl-badge--cyan{background:var(--cyan-soft);color:#046A68;border:1px solid #BDF3F2}
+@media (max-width:1024px){
+  .pl-card--new{grid-column:span 2}
+}
+@media (max-width:640px){
+  .pl-card--new{grid-column:auto}
+}
+
+/* --------------------------------------------------------------------------
+   3) المزايا (العمود التاني اللي كان في الميجا منيو)
+   -------------------------------------------------------------------------- */
+.pl-feats{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.pl-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pl-feats{grid-template-columns:minmax(0,1fr)}}
+.pl-feat{
+  display:flex;align-items:flex-start;gap:11px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:14px 16px;color:inherit;
+  transition:border-color var(--t-fast),box-shadow var(--t-fast),transform var(--t-fast);
+}
+a.pl-feat:hover{border-color:var(--brand-soft);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.pl-feat__ic{
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;
+  border-radius:9px;background:var(--brand-tint);border:1px solid var(--brand-soft);color:var(--brand);
+}
+.pl-feat__ic svg{width:17px;height:17px}
+.pl-feat__tx{min-width:0;flex:1 1 auto}
+.pl-feat b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.45}
+.pl-feat__tx span{display:block;margin-top:2px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+/* --------------------------------------------------------------------------
+   4) جدول المقارنة بين المبسط والكامل
+   -------------------------------------------------------------------------- */
+.pl-cmp{max-width:900px;margin-inline:auto}
+.pl-cmp .tbl{min-width:560px;table-layout:fixed}
+.pl-cmp .tbl th:first-child,.pl-cmp .tbl td:first-child{width:46%}
+.pl-cmp .tbl th.c,.pl-cmp .tbl td.c{width:27%}
+.pl-cmp .tbl th:first-child,.pl-cmp .tbl td:first-child{text-align:start}
+.pl-cmp .tbl thead th{font-size:13px;line-height:1.5;padding:14px 16px}
+.pl-cmp .tbl thead th.pl-cmp__hl{background:var(--brand-tint);color:var(--brand-2);border-bottom:2px solid var(--brand-soft)}
+.pl-cmp .tbl td{font-size:14px;line-height:1.7;vertical-align:middle}
+.pl-cmp .tbl td.pl-cmp__hl{background:#FCFAFF;font-weight:700;color:var(--brand-2)}
+.pl-cmp .tbl td.c{text-align:center;width:130px}
+.pl-cmp__yes{color:var(--brand-2);font-weight:700}
+.pl-cmp__no{color:var(--muted)}
+.pl-cmp__ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%}
+.pl-cmp__ico svg{width:14px;height:14px}
+.pl-cmp__ico--yes{background:var(--brand-tint);color:var(--brand-2)}
+.pl-cmp__ico--no{background:var(--line-2);color:var(--muted)}
+
+/* --------------------------------------------------------------------------
+   5) "إيه اللي جوه" — قايمة في كارت
+   -------------------------------------------------------------------------- */
+.pl-inside{display:grid;gap:18px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+@media (max-width:900px){.pl-inside{grid-template-columns:minmax(0,1fr)}}
+.pl-inside__list{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.pl-inside__list{grid-template-columns:minmax(0,1fr)}}
+.pl-inside__list .pg-list{margin-top:0}
+.pl-quote{
+  border:1px solid var(--line);border-radius:var(--r-xl);background:var(--soft);
+  padding:20px 22px;
+}
+.pl-quote p{margin:0;font-size:var(--fs-small);line-height:1.9;color:var(--body)}
+.pl-quote p + p{margin-top:10px}
+.pl-quote b{color:var(--ink)}
+
+/* --------------------------------------------------------------------------
+   6) كروت "لمين مناسب"
+   -------------------------------------------------------------------------- */
+.pl-suits{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.pl-suits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pl-suits{grid-template-columns:minmax(0,1fr)}}
+.pl-suit{
+  display:flex;flex-direction:column;gap:6px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;
+}
+.pl-suit b{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.pl-suit span{font-size:13px;line-height:1.8;color:var(--body)}
+
+/* على الموبايل: الجدول يتسحب أفقي، ونقلّل أقل عرض عشان الأعمدة تبان أكتر */
+@media (max-width:560px){
+  .pl-cmp .tbl{min-width:470px}
+  .pl-cmp .tbl th:first-child,.pl-cmp .tbl td:first-child{width:50%}
+  .pl-cmp .tbl th.c,.pl-cmp .tbl td.c{width:25%}
+  .pl-cmp .tbl th,.pl-cmp .tbl td{padding:11px 10px;font-size:12.5px}
+}
+
+/* الكارت الرئيسي في جريد المنتجات: خلية واحدة زي الباقي، مع تمييز بصري */
+.pl-card--lead{border-color:var(--brand-soft);box-shadow:var(--sh-2)}
+.pl-card--lead .pl-card__t{font-size:1.2rem}
+.pl-card__more{margin-top:auto}

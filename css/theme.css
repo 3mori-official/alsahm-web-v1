@@ -293,6 +293,7 @@ textarea.field{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 .nav-item:focus-within>.mega,
 .mega[data-open="true"]{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .mega__grid{display:grid;grid-template-columns:auto 360px;align-items:stretch}
+.mega--slim{min-width:0;width:min(460px,92vw)}
 .mega__main{padding:26px 28px;min-width:0}
 .mega__label{
   margin:0 0 10px;padding-inline:10px;
