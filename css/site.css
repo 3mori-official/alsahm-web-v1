@@ -268,7 +268,7 @@ main > section:last-child{padding-bottom:var(--sec-y)}
 .pstat span{font-size:var(--fs-tiny);color:var(--muted)}
 
 /* --------------------------------------------------------------------------
-   16) شبكات ثلاثية وترقيم القطاعات
+   16) شبكات ثلاثية وترقيم الأنشطة
    -------------------------------------------------------------------------- */
 .pg-cards--3{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:sector}
 .pg-cards--3 .pg-sector{counter-increment:sector;gap:4px}
