@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Products mega menu: the purple detail panel inside the menu shows the
    hovered system's description and features (desktop only). */
 (function () {
@@ -5,6 +6,14 @@
   var panel = document.getElementById('megaDetail');
   if (!mega || !panel) return;
 
+=======
+/* Product details and hover preview for the products mega menu (desktop only). */
+(function () {
+  var mega = document.getElementById('menu-products');
+  if (!mega) return;
+  var panel = document.getElementById('megaDetail');
+  var mq = window.matchMedia('(min-width: 1025px)');
+>>>>>>> 6f15ea785a82c356774423fea8a556b7cb01c853
   var DATA = {
   "pos-lite.html": {
     "desc": "كاشير على جهاز واحد: تفتح وردية، تبيع باللمس، تطبع الإيصال، وتقفل الوردية على رقم واحد واضح. من غير أقسام مش هتستخدمها، ومن غير أسبوع تدريب.",
@@ -121,15 +130,51 @@
 };
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>';
+<<<<<<< HEAD
   var current = null;
 
+=======
+  var pv = document.createElement('aside');
+  pv.className = 'pp';
+  pv.setAttribute('aria-hidden', 'true');
+  pv.innerHTML =
+    '<div class="pp__head"><span class="pp__ico"></span><h4 class="pp__title"></h4></div>' +
+    '<p class="pp__desc"></p><ul class="pp__tags"></ul>';
+  document.body.appendChild(pv);
+
+  var elIco = pv.querySelector('.pp__ico');
+  var elTitle = pv.querySelector('.pp__title');
+  var elDesc = pv.querySelector('.pp__desc');
+  var elTags = pv.querySelector('.pp__tags');
+  var current = null;
+
+  function place() {
+    var r = mega.getBoundingClientRect();
+    var w = pv.offsetWidth;
+    var vw = document.documentElement.clientWidth;
+    var left = r.left - 16 - w;
+    var top = r.top;
+    if (left < 12) {
+      left = Math.max(12, Math.min(r.left, vw - w - 12));
+      top = r.bottom + 12;
+    }
+    pv.style.left = left + 'px';
+    pv.style.top = top + 'px';
+  }
+
+  function rowOf(target) {
+>>>>>>> 6f15ea785a82c356774423fea8a556b7cb01c853
   function rowOf(target) {
     var a = target && target.closest ? target.closest('a.mrow') : null;
     return a && mega.contains(a) ? a : null;
   }
 
   function renderHint() {
+<<<<<<< HEAD
     panel.innerHTML = '<p class="md__hint">حرّك المؤشر على أي نظام عشان تشوف مميزاته ونبذة عنه.</p>';
+=======
+    if (panel) panel.innerHTML = '<p class="md__hint">حرّك المؤشر على أي نظام عشان تشوف مميزاته ونبذة عنه.</p>';
+>>>>>>> 6f15ea785a82c356774423fea8a556b7cb01c853
   }
 
   function show(a) {
@@ -138,6 +183,7 @@
     current = a;
     var svg = a.querySelector('.mrow__ico svg');
     var title = a.querySelector('.mrow__t').textContent;
+<<<<<<< HEAD
     var feats = d.tags.map(function (t) { return '<li>' + CHECK + '<span></span></li>'; });
     panel.innerHTML =
       '<div class="md__head"><span class="md__ico"></span><h4 class="md__title"></h4></div>' +
@@ -149,11 +195,48 @@
     panel.querySelector('.md__desc').textContent = d.desc;
     var spans = panel.querySelectorAll('.md__feats span');
     d.tags.forEach(function (t, i) { spans[i].textContent = t; });
+=======
+
+    elIco.innerHTML = '';
+    if (svg) elIco.appendChild(svg.cloneNode(true));
+    elTitle.textContent = title;
+    elDesc.textContent = d.desc;
+    elTags.innerHTML = '';
+    d.tags.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      elTags.appendChild(li);
+    });
+    pv.classList.add('is-on');
+    pv.setAttribute('aria-hidden', 'false');
+    place();
+
+    if (panel) {
+      var feats = d.tags.map(function () { return '<li>' + CHECK + '<span></span></li>'; });
+      panel.innerHTML =
+        '<div class="md__head"><span class="md__ico"></span><h4 class="md__title"></h4></div>' +
+        '<p class="md__desc"></p>' +
+        '<h5 class="md__sub">أهم المميزات</h5>' +
+        '<ul class="md__feats">' + feats.join('') + '</ul>';
+      panel.querySelector('.md__ico').appendChild(svg.cloneNode(true));
+      panel.querySelector('.md__title').textContent = title;
+      panel.querySelector('.md__desc').textContent = d.desc;
+      var spans = panel.querySelectorAll('.md__feats span');
+      d.tags.forEach(function (t, i) { spans[i].textContent = t; });
+    }
+  }
+
+  function hide() {
+    current = null;
+    pv.classList.remove('is-on');
+    pv.setAttribute('aria-hidden', 'true');
+>>>>>>> 6f15ea785a82c356774423fea8a556b7cb01c853
   }
 
   renderHint();
 
   mega.addEventListener('mouseover', function (e) {
+<<<<<<< HEAD
     var a = rowOf(e.target);
     if (a && a !== current && window.matchMedia('(min-width: 1025px)').matches) show(a);
   });
@@ -162,4 +245,25 @@
     if (a && a !== current) show(a);
   });
   mega.addEventListener('mouseleave', function () { /* keep last item visible */ });
+=======
+    if (!mq.matches) return;
+    var a = rowOf(e.target);
+    if (a && a !== current) show(a);
+  });
+  mega.addEventListener('mouseleave', hide);
+  mega.addEventListener('focusin', function (e) {
+    if (!mq.matches) return;
+    var a = rowOf(e.target);
+    if (a) show(a);
+  });
+  mega.addEventListener('focusout', hide);
+
+  window.addEventListener('resize', function () {
+    if (!mq.matches) hide();
+    else if (current) place();
+  });
+  window.addEventListener('scroll', function () {
+    if (current) place();
+  }, { passive: true });
+>>>>>>> 6f15ea785a82c356774423fea8a556b7cb01c853
 })();
