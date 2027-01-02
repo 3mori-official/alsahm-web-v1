@@ -300,8 +300,8 @@ textarea.field{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 .nav-item:hover>.mega,
 .nav-item:focus-within>.mega,
 .mega[data-open="true"]{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-.mega__grid{display:grid;grid-template-columns:auto 360px;align-items:stretch}
-.mega--wide{min-width:0;width:min(620px,94vw);max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
+.mega__grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:stretch}
+.mega--wide{min-width:0;width:min(960px,94vw);max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
 .pl-mega-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .mrow--sm{padding:5px 8px;align-items:center}
 .mrow--sm .mrow__ico{width:34px;height:34px;border-radius:9px}
@@ -925,3 +925,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .footer-col .footer-col__body--two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 18px;align-items:start}
   .footer-col .footer-col__body--two a{font-size:13px;line-height:1.45}
 }
+
+/* ---------- لوحة تفاصيل النظام داخل القائمة (بوردر بنفسجي) ---------- */
+.mega__detail{
+  margin:12px;box-sizing:border-box;min-width:0;
+  border:1.5px solid var(--brand);border-radius:16px;
+  background:linear-gradient(180deg,#fff,var(--brand-tint));
+  padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;
+}
+.md__head{display:flex;align-items:center;gap:12px}
+.md__ico{
+  flex:none;width:50px;height:50px;border-radius:13px;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--brand-soft);
+}
+.md__ico svg{width:36px;height:36px;display:block}
+.md__title{margin:0;font-size:15.5px;font-weight:800;line-height:1.4;color:var(--ink)}
+.md__desc{margin:0;font-size:13px;line-height:1.85;color:var(--muted)}
+.md__sub{margin:4px 0 0;font-size:12px;font-weight:800;color:var(--brand-2)}
+.md__feats{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.md__feats li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink)}
+.md__feats svg{width:16px;height:16px;flex:none;color:var(--brand)}
+.md__hint{margin:auto 0;font-size:13px;line-height:1.8;color:var(--muted);text-align:center}
+@media (max-width:1180px){.mega__grid{grid-template-columns:minmax(0,1fr) 280px}}
