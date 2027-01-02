@@ -191,7 +191,7 @@
     btn.addEventListener("click", function () {
       var isOpen = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
-      target.style.display = isOpen ? "none" : "block";
+      target.hidden = isOpen;
     });
   });
 
