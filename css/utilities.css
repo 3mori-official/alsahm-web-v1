@@ -1,0 +1,6 @@
+/* extracted inline style replacements */
+.wrap.wrap-pad-1{padding-block:clamp(34px,4.4vw,60px)}
+.wrap.wrap-pad-2{padding-block:clamp(20px,3vw,40px) clamp(40px,5vw,70px)}
+.posui-dot--red{background:#FF5F57}
+.posui-dot--yellow{background:#FEBC2E}
+.posui-dot--green{background:#28C840}

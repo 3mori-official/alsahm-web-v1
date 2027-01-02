@@ -1,0 +1,68 @@
+/* extracted from index.html inline <style> */
+  .svc-v4 {
+    --bg: #FBF7FF; --card: #17102E; --text: #F4F1FF; --ink: #1E1537;
+    --muted: #6B6482; --card-muted: #A59BC4; --violet: #8B5CF6; --fuchsia: #D946EF;
+    --glow: rgba(139, 92, 246, .45);
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    padding: 30px 20px 56px;
+    background: var(--bg);
+    direction: rtl;
+  }
+  .svc-v4 .services { position: relative; width: 100%; max-width: 1240px; margin-inline: auto; isolation: isolate; }
+  .svc-v4 .services::before {
+    content: ""; position: absolute; inset: -80px -40px auto; height: 360px;
+    background: radial-gradient(closest-side, rgba(167,139,250,.14), transparent 70%);
+    filter: blur(20px); z-index: -1; pointer-events: none;
+  }
+  .svc-v4 .services__head { text-align: center; margin-bottom: 44px; display: grid; gap: 12px; }
+  .svc-v4 .services__title {
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 2.8rem); font-weight: 700; line-height: 1.2;
+    background: linear-gradient(90deg, #2E1065 0%, #7C3AED 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .svc-v4 .services__lead { color: var(--muted); line-height: 1.9; font-size: 1.2rem; font-weight: 600; }
+  .svc-v4 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; }
+  .svc-v4 .card {
+    position: relative; display: flex; align-items: center; gap: 12px; min-height: 92px;
+    padding: 15px 14px; border-radius: 18px; text-decoration: none; color: var(--text);
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, rgba(167,139,250,.55), rgba(139,92,246,.08) 55%, rgba(217,70,239,.35)) border-box;
+    border: 1px solid transparent; overflow: hidden;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+  }
+  .svc-v4 .card::after {
+    content: ""; position: absolute; top: 0; inset-inline-start: -60%; width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.12), transparent);
+    transform: skewX(-18deg); transition: inset-inline-start .7s ease; pointer-events: none;
+  }
+  .svc-v4 .card:hover::after, .svc-v4 .card:focus-visible::after { inset-inline-start: 130%; }
+  .svc-v4 .card:hover, .svc-v4 .card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 36px -14px var(--glow); }
+  .svc-v4 .card:focus-visible { outline: 2px solid var(--fuchsia); outline-offset: 4px; }
+  .svc-v4 .card__icon {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    color: #E9DDFF; background: linear-gradient(135deg, rgba(139,92,246,.28), rgba(217,70,239,.18));
+    border: 1px solid rgba(196,181,253,.25); transition: background .3s ease, box-shadow .3s ease, color .3s ease;
+  }
+  .svc-v4 .card:hover .card__icon { background: linear-gradient(135deg, var(--violet), var(--fuchsia)); color: #fff; box-shadow: 0 0 22px rgba(217,70,239,.55); }
+  .svc-v4 .card__icon svg { width: 22px; height: 22px; }
+  .svc-v4 .card__body { display: grid; gap: 4px; min-width: 0; flex: 1; }
+  .svc-v4 .card__title { font-size: 1.06rem; font-weight: 700; line-height: 1.45; }
+  .svc-v4 .card__hint {
+    font-size: .95rem; color: var(--card-muted); line-height: 1.65; max-height: 0; opacity: 0; overflow: hidden;
+    padding-bottom: 0;
+    transition: max-height .38s cubic-bezier(.2,.8,.2,1), opacity .3s ease, padding-bottom .3s ease;
+  }
+  .svc-v4 .card:hover .card__hint, .svc-v4 .card:focus-visible .card__hint {
+    max-height: 220px; opacity: 1; padding-bottom: 4px;
+  }
+  .svc-v4 .card__arrow {
+    flex: 0 0 auto; width: 18px; height: 18px; color: var(--violet); opacity: 0; transform: translateX(6px);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .svc-v4 .card:hover .card__arrow, .svc-v4 .card:focus-visible .card__arrow { opacity: 1; transform: translateX(0); }
+  @media (max-width: 1100px) { .svc-v4 .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .svc-v4 .grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-v4 .card, .svc-v4 .card::after, .svc-v4 .card__icon, .svc-v4 .card__hint, .svc-v4 .card__arrow { transition: none; }
+  }
