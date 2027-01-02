@@ -947,3 +947,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .md__feats svg{width:16px;height:16px;flex:none;color:var(--brand)}
 .md__hint{margin:auto 0;font-size:13px;line-height:1.8;color:var(--muted);text-align:center}
 @media (max-width:1180px){.mega__grid{grid-template-columns:minmax(0,1fr) 280px}}
+
+/* ---------- معاينة سريعة للنظام عند الوقوف على المنتجات (ديسكتوب) ---------- */
+.pp{
+  position:fixed;z-index:80;width:300px;box-sizing:border-box;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:0 20px 50px rgba(27,11,51,.14);padding:18px;
+  pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .16s ease,transform .16s var(--ease),visibility .16s ease;
+}
+.pp.is-on{opacity:1;visibility:visible;transform:none}
+.pp__head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pp__ico{
+  flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  background:var(--soft);border:1px solid var(--line);
+}
+.pp__ico svg{width:34px;height:34px;display:block}
+.pp__title{margin:0;font-size:15.5px;font-weight:800;line-height:1.4;color:var(--ink)}
+.pp__desc{margin:0 0 12px;font-size:13px;line-height:1.85;color:var(--muted)}
+.pp__tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pp__tags li{
+  font-size:11.5px;font-weight:700;line-height:1;padding:6px 10px;border-radius:99px;
+  background:var(--brand-tint);color:var(--brand-2);border:1px solid var(--brand-soft);
+}
+@media (prefers-reduced-motion:reduce){.pp{transition:none}}
